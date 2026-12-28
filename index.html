@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài giảng hoạt ảnh – Giải trọn bộ 4 Mã đề 0106, 0107, 0108, 0109 (Toán 10 – THPT Marie Curie)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-0: #090d16;
+      --bg-1: #0f172a;
+      --card: rgba(15, 23, 42, 0.86);
+      --border: rgba(88, 196, 221, 0.16);
+      --cyan: #58c4dd;
+      --gold: #f4d03f;
+      --emerald: #52d681;
+      --coral: #ff6b6b;
+      --lavender: #a78bfa;
+      --text: #eef2f7;
+      --muted: #9aa7bc;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-0);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .cinema-bg {
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(88, 196, 221, 0.11), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(244, 208, 63, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(82, 214, 129, 0.07), transparent 42%);
+    }
+    .font-serif-title {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-weight: 700;
+      font-style: normal;
+      letter-spacing: -0.015em;
+    }
+    .font-badge { font-family: 'Barlow Condensed', system-ui, sans-serif; }
+    code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Step reveal transitions */
+    .step-card {
+      opacity: 0;
+      transform: translateY(12px);
+      max-height: 0;
+      overflow: hidden;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.4s ease, margin 0.3s ease, padding 0.3s ease;
+    }
+    .step-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 520px;
+      margin-top: 0.6rem !important;
+      padding-top: 0.65rem !important;
+      padding-bottom: 0.65rem !important;
+      border-width: 1px !important;
+    }
+
+    /* Manim-style SVG animations */
+    @keyframes drawStroke {
+      from { stroke-dashoffset: 650; opacity: 0.25; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84); }
+      70% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseCyan {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(88, 196, 221, 0.45)); }
+      50% { filter: drop-shadow(0 0 14px rgba(88, 196, 221, 0.92)); }
+    }
+    @keyframes pulseGold {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(244, 208, 63, 0.45)); }
+      50% { filter: drop-shadow(0 0 14px rgba(244, 208, 63, 0.92)); }
+    }
+    @keyframes glowEmerald {
+      0%, 100% { box-shadow: 0 0 12px rgba(82, 214, 129, 0.3); }
+      50% { box-shadow: 0 0 24px rgba(82, 214, 129, 0.7); }
+    }
+
+    .anim-draw {
+      stroke-dasharray: 650;
+      stroke-dashoffset: 0;
+      animation: drawStroke 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .anim-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-pulse-cyan { animation: pulseCyan 2.3s ease-in-out infinite; }
+    .anim-pulse-gold { animation: pulseGold 2.3s ease-in-out infinite; }
+    .badge-emerald-glow { animation: glowEmerald 2.2s ease-in-out infinite; }
+    /* KaTeX Typography & Clipping Protection */
+    .katex { font-size: 1.05em; line-height: 1.25; color: #eef2f7; overflow: visible !important; }
+    .katex-html { overflow: visible !important; }
+    .katex svg { display: inline-block; max-width: none !important; overflow: visible !important; }
+    .katex .accent > .vlist-t, .katex .mover { overflow: visible !important; }
+    .katex .stretchy { shape-rendering: geometricPrecision; color: inherit; fill: currentColor; }
+    .katex-display { margin: 0.45em 0 !important; overflow-x: auto; overflow-y: visible; }
+    #scenePrompt, #sceneOptions, #stepsContainer, .step-card, #answerModalBody td {
+      line-height: 1.8;
+    }
+    .diagram-svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body class="cinema-bg min-h-screen flex flex-col justify-between selection:bg-cyan-400/30">
+
+  <!-- TOP HEADER -->
+  <header class="w-full px-3 sm:px-5 py-2.5 border-b border-cyan-400/15 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <span class="font-badge tracking-wider text-xs sm:text-sm uppercase px-2.5 py-1 rounded-full bg-cyan-500/10 text-[#58c4dd] border border-cyan-400/30">
+          THPT Marie Curie • Toán 10 • HK1 2026–2027
+        </span>
+        <!-- 4 Exam Code Switcher -->
+        <div id="codeSwitcher" class="flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-700/60">
+          <button data-code="0106" class="code-btn font-badge font-bold tracking-widest text-sm px-2.5 py-0.5 rounded-lg transition">0106</button>
+          <button data-code="0107" class="code-btn font-badge font-bold tracking-widest text-sm px-2.5 py-0.5 rounded-lg transition">0107</button>
+          <button data-code="0108" class="code-btn font-badge font-bold tracking-widest text-sm px-2.5 py-0.5 rounded-lg transition">0108</button>
+          <button data-code="0109" class="code-btn font-badge font-bold tracking-widest text-sm px-2.5 py-0.5 rounded-lg transition">0109</button>
+        </div>
+      </div>
+
+      <!-- Right Tools -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <span id="sceneCounter" class="font-badge text-sm sm:text-base tracking-wide text-slate-300 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700/60">
+          Cảnh 1 / 24
+        </span>
+        <button id="btnAnswerModal" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-[#52d681] border border-emerald-400/35 transition">
+          Bảng đáp án
+        </button>
+        <button id="btnScriptModal" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#f4d03f] border border-amber-400/35 transition">
+          Kịch bản lồng tiếng
+        </button>
+        <button id="btnDrawerOpen" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-600/50 transition">
+          ☰ <span class="hidden sm:inline">Danh sách cảnh</span>
+        </button>
+        <button id="btnFullscreen" title="Toàn màn hình (F)" class="text-xs sm:text-sm font-medium px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-[#58c4dd] border border-cyan-400/30 transition">
+          ⛶
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE -->
+  <main class="flex-1 w-full max-w-[1640px] mx-auto px-3 sm:px-5 py-3 flex flex-col justify-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch min-h-[530px] lg:min-h-[600px]">
+      <!-- LEFT: Question + Step-by-Step -->
+      <section class="lg:col-span-5 flex flex-col gap-3 min-w-0">
+        <!-- Question Card -->
+        <div class="glass rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="sceneBadge" class="font-badge text-xs sm:text-sm font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-[#58c4dd] border border-cyan-400/35"></span>
+            <span id="sceneGroupTag" class="text-xs text-[#9aa7bc] font-medium"></span>
+          </div>
+          <h1 id="sceneTitle" class="font-serif-title text-xl sm:text-2xl font-bold text-[#eef2f7] leading-snug pt-0.5"></h1>
+          <div id="scenePrompt" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed pt-0.5"></div>
+          <div id="sceneOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+          <div id="sceneNote" class="hidden text-[11px] text-[#f4d03f]/90 bg-amber-500/10 border border-amber-400/25 rounded-lg px-2.5 py-1.5"></div>
+        </div>
+
+        <!-- Steps Card -->
+        <div class="glass rounded-2xl p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-badge uppercase tracking-wider text-xs sm:text-sm text-[#f4d03f] font-semibold">
+                Các bước giải chi tiết
+              </span>
+              <div class="flex items-center gap-2">
+                <button id="btnRevealAll" class="text-xs text-[#58c4dd] hover:underline">Hiện hết</button>
+                <span class="text-slate-600">|</span>
+                <button id="btnReplayAnim" class="text-xs text-[#a78bfa] hover:underline" title="Chạy lại hiệu ứng (R)">Phát lại (R)</button>
+              </div>
+            </div>
+            <div id="stepsContainer" class="flex flex-col"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-700/45 flex-wrap">
+            <button id="btnNextStepInline" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-[#58c4dd] border border-cyan-400/40 transition">
+              + Bước tiếp theo
+            </button>
+            <div id="answerBadgeWrap" class="hidden">
+              <span id="answerBadge" class="badge-emerald-glow font-badge font-bold tracking-wider text-base sm:text-lg px-4 py-1 rounded-full bg-emerald-500/20 text-[#52d681] border border-emerald-400/60"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Animated SVG Visual Stage -->
+      <section class="lg:col-span-7 glass rounded-2xl p-3 sm:p-4 flex flex-col relative overflow-hidden min-h-[340px] sm:min-h-[430px]">
+        <div class="flex items-center justify-between px-1 pb-2 border-b border-slate-700/40 mb-2 gap-2 flex-wrap">
+          <span class="font-badge text-xs sm:text-sm uppercase tracking-widest text-[#9aa7bc]">
+            Đồ họa hoạt ảnh • Phong cách Manim
+          </span>
+          <span id="visualCaption" class="text-xs text-[#58c4dd] font-medium"></span>
+        </div>
+
+        <div id="svgStage" class="flex-1 w-full h-full flex items-center justify-center relative"></div>
+
+        <!-- Interactive Slider Bar (only shown on II_lp and III_lp) -->
+        <div id="interactiveBar" class="hidden mt-2 p-2.5 rounded-xl bg-slate-900/90 border border-amber-400/30 flex items-center justify-between gap-3 flex-wrap">
+          <span id="interactiveLabel" class="text-xs font-semibold text-[#f4d03f]"></span>
+          <input id="interactiveRange" type="range" class="flex-1 min-w-[160px] accent-amber-400 cursor-pointer" />
+          <span id="interactiveVal" class="font-badge text-base font-bold text-[#52d681] min-w-[90px] text-right"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SUBTITLE BAR -->
+  <div id="subtitleWrap" class="w-full max-w-[1640px] mx-auto px-3 sm:px-5 pb-2">
+    <div class="glass rounded-xl px-4 py-2 text-center border border-amber-400/25 bg-slate-950/85">
+      <p id="subtitleText" class="text-xs sm:text-sm text-amber-100/95 leading-relaxed font-medium"></p>
+    </div>
+  </div>
+
+  <!-- BOTTOM PLAYER CONTROLS -->
+  <footer class="w-full border-t border-cyan-400/15 bg-slate-950/90 backdrop-blur-md px-3 sm:px-5 py-2.5 sticky bottom-0 z-30">
+    <div class="max-w-[1640px] mx-auto flex flex-col gap-2">
+      <!-- Timeline 24 Scenes -->
+      <div id="timelineBar" class="w-full h-2.5 bg-slate-800/90 rounded-full flex gap-[2px] p-[1px] cursor-pointer overflow-hidden"></div>
+
+      <!-- Controls Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <button id="btnPrev" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/50 text-xs sm:text-sm transition" title="Trước (←)">
+            ⏮ <span class="hidden sm:inline">Trước</span>
+          </button>
+          <button id="btnPlay" class="px-3.5 sm:px-4 py-1.5 rounded-lg bg-[#58c4dd] hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/25 flex items-center gap-1.5" title="Phát/Dừng (Space)">
+            <span id="playIcon">▶</span><span id="playLabel">Phát tự động</span>
+          </button>
+          <button id="btnNext" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/50 text-xs sm:text-sm transition" title="Tiếp (→)">
+            <span class="hidden sm:inline">Tiếp</span> ⏭
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Audio Source Selector -->
+          <select id="audioSource" class="bg-slate-800 border border-slate-600/60 rounded-lg px-2 py-1.5 text-xs text-[#eef2f7] focus:outline-none">
+            <option value="tts">Nguồn: Giọng AI trình duyệt</option>
+            <option value="mp3">Nguồn: File MP3 cục bộ</option>
+          </select>
+
+          <select id="speedSelect" class="bg-slate-800 border border-slate-600/60 rounded-lg px-2 py-1.5 text-xs text-[#58c4dd] focus:outline-none">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.3">1.3x</option>
+          </select>
+
+          <button id="btnToggleVoice" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/50 text-xs transition flex items-center gap-1.5">
+            <span id="voiceDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="voiceLabel">Giọng đọc: TẮT</span>
+          </button>
+
+          <button id="btnToggleSub" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-[#f4d03f] border border-amber-400/40 text-xs transition">
+            Phụ đề: BẬT
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIDEBAR DRAWER: SCENE LIST -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
+  <aside id="sceneDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[92vw] bg-slate-950/95 border-r border-cyan-400/20 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-slate-700/60 flex items-center justify-between">
+      <div>
+        <h2 class="font-serif-title text-lg font-bold text-[#f4d03f]">Danh sách 24 cảnh</h2>
+        <p id="drawerSub" class="text-xs text-[#9aa7bc]">Mã đề 0106</p>
+      </div>
+      <button id="btnDrawerClose" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">✕</button>
+    </div>
+    <!-- Filter Tabs -->
+    <div class="px-3 py-2 border-b border-slate-800 flex gap-1 text-xs">
+      <button data-filter="all" class="filter-btn flex-1 py-1 rounded-md bg-cyan-500/20 text-[#58c4dd] font-semibold">Tất cả</button>
+      <button data-filter="P1" class="filter-btn flex-1 py-1 rounded-md bg-slate-800 text-slate-300">Phần I</button>
+      <button data-filter="P2" class="filter-btn flex-1 py-1 rounded-md bg-slate-800 text-slate-300">Phần II</button>
+      <button data-filter="P3" class="filter-btn flex-1 py-1 rounded-md bg-slate-800 text-slate-300">Phần III</button>
+    </div>
+    <div id="drawerList" class="flex-1 overflow-y-auto p-3 flex flex-col gap-1.5"></div>
+  </aside>
+
+  <!-- MODAL: ANSWER KEY (CURRENT + COMPARE 4 CODES) -->
+  <div id="answerModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="glass rounded-2xl w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden border border-emerald-400/35">
+      <div class="p-4 border-b border-slate-700/60 flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <h2 class="font-serif-title text-xl font-bold text-[#52d681]">Bảng đáp án – Toán 10 THPT Marie Curie</h2>
+          <p class="text-xs text-[#9aa7bc]">Kỳ kiểm tra cuối HK1 năm học 2026–2027</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="tabAnsCurrent" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-[#52d681] border border-emerald-400/40 text-xs font-semibold">Mã đề đang xem</button>
+          <button id="tabAnsAll" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600/50 text-xs font-semibold">Đối chiếu 4 mã đề</button>
+          <button id="btnCopyAnswer" class="px-3 py-1 rounded-lg bg-cyan-500/20 text-[#58c4dd] border border-cyan-400/40 text-xs font-semibold">📋 Sao chép</button>
+          <button id="btnCloseAnswerModal" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">✕</button>
+        </div>
+      </div>
+      <div id="answerModalBody" class="p-4 overflow-y-auto flex-1 bg-slate-950/65 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: VOICEOVER SCRIPT -->
+  <div id="scriptModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="glass rounded-2xl w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden border border-amber-400/35">
+      <div class="p-4 border-b border-slate-700/60 flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <h2 class="font-serif-title text-xl font-bold text-[#f4d03f]">Kịch bản lồng tiếng (Đã phiên âm Toán tự nhiên)</h2>
+          <p class="text-xs text-[#9aa7bc]">Dùng trực tiếp cho AI Voiceover hoặc xuất tệp tạo MP3 hàng loạt bằng edge-tts.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="tabScrCurrent" class="px-3 py-1 rounded-lg bg-amber-500/20 text-[#f4d03f] border border-amber-400/40 text-xs font-semibold">Mã đề đang xem</button>
+          <button id="tabScrAll" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600/50 text-xs font-semibold">Tất cả 4 mã đề</button>
+          <button id="btnCopyScript" class="px-3 py-1 rounded-lg bg-cyan-500/20 text-[#58c4dd] border border-cyan-400/40 text-xs font-semibold">📋 Sao chép</button>
+          <button id="btnDlTxt" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-[#52d681] border border-emerald-400/40 text-xs font-semibold">⬇ Tải .txt</button>
+          <button id="btnDlPy" class="px-3 py-1 rounded-lg bg-violet-500/20 text-[#a78bfa] border border-violet-400/40 text-xs font-semibold">🐍 Tải tao_audio.py</button>
+          <button id="btnCloseScriptModal" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">✕</button>
+        </div>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 bg-slate-950/65">
+        <pre id="scriptPreview" class="whitespace-pre-wrap text-xs sm:text-sm text-slate-200 leading-relaxed font-sans"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 right-4 z-50 px-4 py-2 rounded-xl bg-slate-900/95 text-slate-100 border border-cyan-400/40 text-xs sm:text-sm shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    /* =====================================================================
+       1. KHO 22 BÀI TOÁN GỐC (BANK) - CHUẨN XÁC TOÁN HỌC 100%
+       ===================================================================== */
+    const BANK = {
+      /* ---------- PHẦN I (12 BÀI) ---------- */
+      Q_mode: {
+        part: "P1",
+        title: "Mốt của mẫu số liệu",
+        caption: "Biểu đồ tần số mẫu 5; 6; 6; 7; 8",
+        prompt: "Cho mẫu số liệu $5; 6; 6; 7; 8$. Mốt của mẫu số liệu là?",
+        steps: [
+          { label: "Bước 1", html: "Đếm tần số xuất hiện: $5$ (1 lần), <strong class='text-[#f4d03f]'>$6$ (2 lần)</strong>, $7$ (1 lần), $8$ (1 lần)." },
+          { label: "Bước 2", html: "Giá trị xuất hiện nhiều nhất là $6$ nên mốt $M_o = 6$." }
+        ],
+        voiceBody: "Cho mẫu số liệu gồm 5, 6, 6, 7 và 8. Đếm tần số ta thấy giá trị 6 xuất hiện 2 lần, nhiều nhất trong mẫu, nên mốt bằng 6."
+      },
+      Q_round: {
+        part: "P1",
+        title: "Làm tròn số đến hàng phần trăm",
+        caption: "Trục số phóng đại đoạn [12,34 ; 12,35]",
+        prompt: "Làm tròn số $12{,}346$ đến hàng phần trăm, ta được?",
+        steps: [
+          { label: "Bước 1", html: "Chữ số hàng phần trăm là $4$, chữ số ngay sau (hàng phần nghìn) là <strong class='text-[#f4d03f]'>$6$</strong>." },
+          { label: "Bước 2", html: "Vì $6 \\ge 5$ nên cộng thêm $1$ vào hàng phần trăm: $12{,}346 \\approx 12{,}35$." }
+        ],
+        voiceBody: "Làm tròn số 12 phẩy 346 đến hàng phần trăm. Chữ số hàng phần trăm là 4, chữ số ngay sau là 6 lớn hơn hoặc bằng 5 nên ta làm tròn lên thành 12 phẩy 35."
+      },
+      Q_cos_lake: {
+        part: "P1",
+        title: "Định lí côsin – Khoảng cách qua hồ nước",
+        caption: "Tam giác ABC: CA = 5 km, CB = 8 km, góc C = 60°",
+        prompt: "Hai điểm $A$ và $B$ nằm ở hai phía của một hồ nước. Từ điểm $C$ trên bờ, người ta đo được $CA = 5\\text{ km}$, $CB = 8\\text{ km}$ và $\\widehat{ACB} = 60^\\circ$. Khoảng cách giữa $A$ và $B$ bằng?",
+        steps: [
+          { label: "Bước 1", html: "Áp dụng định lí côsin trong $\\triangle ABC$: $$AB^2 = CA^2 + CB^2 - 2\\cdot CA\\cdot CB\\cdot \\cos\\widehat{ACB}$$" },
+          { label: "Bước 2", html: "$AB^2 = 5^2 + 8^2 - 2\\cdot 5\\cdot 8\\cdot \\cos 60^\\circ = 25 + 64 - 40 = 49$." },
+          { label: "Bước 3", html: "Suy ra $AB = \\sqrt{49} = 7\\text{ km}$." }
+        ],
+        voiceBody: "Áp dụng định lí côsin trong tam giác A B C: A B bình phương bằng 5 bình cộng 8 bình trừ 2 nhân 5 nhân 8 nhân cốt 60 độ, bằng 49. Lấy căn bậc hai được A B bằng 7 ki-lô-mét."
+      },
+      Q_sys_pt: {
+        part: "P1",
+        title: "Điểm thuộc miền nghiệm hệ bất phương trình",
+        caption: "Miền tam giác O(0;0), (6;0), (0;3)",
+        prompt: "Trong mặt phẳng tọa độ $Oxy$, điểm nào sau đây thuộc miền nghiệm của hệ $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\le 6 \\end{cases}$?",
+        steps: [
+          { label: "Bước 1", html: "Loại $Q\\left(1;-1\\right)$ vì $y = -1 < 0$ và loại $N\\left(-1;2\\right)$ vì $x = -1 < 0$." },
+          { label: "Bước 2", html: "Thử $M\\left(2;3\\right)$: $2 + 2\\cdot 3 = 8 > 6$ (không thỏa mãn)." },
+          { label: "Bước 3", html: "Thử $P\\left(2;2\\right)$: $2 \\ge 0,\\ 2 \\ge 0,\\ 2 + 2\\cdot 2 = 6 \\le 6$ (thỏa mãn)." }
+        ],
+        voiceBody: "Kiểm tra từng điểm vào hệ bất phương trình. Loại Q và N vì có tọa độ âm. Điểm M cho tổng bằng 8 lớn hơn 6 nên loại. Điểm P tọa độ 2, 2 thỏa mãn cả ba điều kiện."
+      },
+      Q_neg: {
+        part: "P1",
+        title: "Phủ định mệnh đề chứa lượng từ",
+        caption: "Chuyển đổi logic: ∀ → ∃ và ≥ 0 → < 0",
+        prompt: "Phủ định của mệnh đề: “Mọi số thực đều có bình phương không âm” là mệnh đề nào sau đây?",
+        steps: [
+          { label: "Bước 1", html: "Kí hiệu mệnh đề: $\\forall x \\in \\mathbb{R},\\ x^2 \\ge 0$." },
+          { label: "Bước 2", html: "Phủ định đổi “mọi” ($\\forall$) thành “có ít nhất một” ($\\exists$) và phủ định $x^2 \\ge 0$ thành $x^2 < 0$." },
+          { label: "Bước 3", html: "Thu được: $\\exists x \\in \\mathbb{R},\\ x^2 < 0$, tức “Có ít nhất một số thực có bình phương âm.”" }
+        ],
+        voiceBody: "Viết dưới dạng kí hiệu: với mọi số thực x, x bình phương lớn hơn hoặc bằng 0. Khi phủ định ta đổi mọi thành có ít nhất một, và đổi không âm thành âm. Ta được: có ít nhất một số thực có bình phương âm."
+      },
+      Q_cos120: {
+        part: "P1",
+        title: "Giá trị lượng giác của góc tù",
+        caption: "Nửa đường tròn lượng giác • Góc 120°",
+        prompt: "Giá trị của $\\cos 120^\\circ$ bằng?",
+        steps: [
+          { label: "Bước 1", html: "Hai góc $120^\\circ$ và $60^\\circ$ bù nhau ($120^\\circ + 60^\\circ = 180^\\circ$)." },
+          { label: "Bước 2", html: "Ta có $\\cos 120^\\circ = -\\cos 60^\\circ = -\\dfrac{1}{2}$." }
+        ],
+        voiceBody: "Hai góc 120 độ và 60 độ bù nhau nên cốt 120 độ bằng âm cốt 60 độ, tức là âm một phần hai."
+      },
+      Q_bpt_sol: {
+        part: "P1",
+        title: "Nghiệm của bất phương trình bậc nhất hai ẩn",
+        caption: "Nửa mặt phẳng 2x - y > 1 (biên nét đứt)",
+        prompt: "Cặp số $\\left(x;y\\right)$ nào sau đây là một nghiệm của bất phương trình $2x - y > 1$?",
+        steps: [
+          { label: "Bước 1", html: "Thử $\\left(-1;0\\right)$: $-2 > 1$ (sai); $\\left(0;0\\right)$: $0 > 1$ (sai); $\\left(1;1\\right)$: $2 - 1 = 1 > 1$ (sai vì dấu $>$ nghiêm ngặt)." },
+          { label: "Bước 2", html: "Thử $\\left(1;0\\right)$: $2\\cdot 1 - 0 = 2 > 1$ (đúng)." }
+        ],
+        voiceBody: "Thay từng cặp số vào 2x trừ y lớn hơn 1. Các cặp âm 1, 0; 0, 0 và 1, 1 đều không thỏa mãn. Riêng cặp 1, 0 cho kết quả bằng 2 lớn hơn 1."
+      },
+      Q_sq_vec: {
+        part: "P1",
+        title: "Tích vô hướng trong hình vuông $ABCD$",
+        caption: "Hình vuông ABCD cạnh a • Chiếu vectơ AC lên BC",
+        prompt: "Cho hình vuông $ABCD$ có độ dài cạnh bằng $a$. Khẳng định nào sau đây là đúng?",
+        steps: [
+          { label: "Bước 1", html: "$\\overrightarrow{BA}\\cdot\\overrightarrow{BD} = a\\cdot a\\sqrt{2}\\cdot\\cos 45^\\circ = a^2 \\ne -a^2$ (sai)." },
+          { label: "Bước 2", html: "Vì $AC \\perp BD$ nên $\\overrightarrow{AC}\\cdot\\overrightarrow{BD} = 0$ (sai)." },
+          { label: "Bước 3", html: "Góc $\\left(\\overrightarrow{AB},\\, \\overrightarrow{BD}\\right) = 180^\\circ - 45^\\circ = 135^\\circ \\ne 45^\\circ$ (sai)." },
+          { label: "Bước 4", html: "$\\overrightarrow{AC}\\cdot\\overrightarrow{BC} = \\left(\\overrightarrow{AB}+\\overrightarrow{BC}\\right)\\cdot\\overrightarrow{BC} = 0 + BC^2 = a^2$ (đúng)." }
+        ],
+        voiceBody: "Trong hình vuông A B C D cạnh a, phân tích véc-tơ A C thành A B cộng B C. Nhân vô hướng với B C, do A B vuông góc B C nên còn lại B C bình phương bằng a bình."
+      },
+      Q_3pt: {
+        part: "P1",
+        title: "Quy tắc ba điểm của vectơ",
+        caption: "Cộng nối đuôi: vectơ AB + vectơ BC = vectơ AC",
+        prompt: "Cho ba điểm bất kì $A$, $B$, $C$. Mệnh đề nào đúng?",
+        steps: [
+          { label: "Bước 1", html: "Áp dụng trực tiếp quy tắc ba điểm cho phép cộng vectơ: điểm cuối của $\\overrightarrow{AB}$ trùng điểm đầu của $\\overrightarrow{BC}$." },
+          { label: "Bước 2", html: "Khi đó $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$." }
+        ],
+        voiceBody: "Theo quy tắc ba điểm cho phép cộng véc-tơ, véc-tơ A B cộng véc-tơ B C bằng véc-tơ A C."
+      },
+      Q_vec_coord: {
+        part: "P1",
+        title: "Tọa độ của vectơ $\\overrightarrow{u} = 2\\overrightarrow{a} - \\overrightarrow{b}$",
+        caption: "Quy tắc hình bình hành: u = 2a - b = (5; -5)",
+        prompt: "Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{a}=\\left(2;\\,-1\\right)$ và $\\overrightarrow{b}=\\left(-1;\\,3\\right)$. Tọa độ của vectơ $\\overrightarrow{u}=2\\overrightarrow{a}-\\overrightarrow{b}$ là?",
+        steps: [
+          { label: "Bước 1", html: "Tính $2\\overrightarrow{a} = \\left(2\\cdot 2;\\, 2\\cdot(-1)\\right) = (4;\\,-2)$." },
+          { label: "Bước 2", html: "Tính $\\overrightarrow{u} = 2\\overrightarrow{a} - \\overrightarrow{b} = \\left(4-(-1);\\, -2-3\\right) = (5;\\,-5)$." }
+        ],
+        voiceBody: "Ta có 2 lần véc-tơ a là 4, âm 2. Trừ đi véc-tơ b là âm 1, 3 ta thu được véc-tơ u có tọa độ 5, âm 5."
+      },
+      Q_set_int: {
+        part: "P1",
+        title: "Giao của hai tập hợp số",
+        caption: "Trục số: [-2;3) ∩ (1;5] = (1;3)",
+        prompt: "Cho hai tập hợp $A=[-2;3)$ và $B=(1;5]$. Tập hợp $A \\cap B$ bằng?",
+        steps: [
+          { label: "Bước 1", html: "Biểu diễn $A$ từ $-2$ (lấy) đến $3$ (không lấy) và $B$ từ $1$ (không lấy) đến $5$ (lấy)." },
+          { label: "Bước 2", html: "Phần giao chung lấy hai đầu mút trong và bỏ cả hai mút $1, 3$: $A \\cap B = \\left(1;3\\right)$." }
+        ],
+        voiceBody: "Biểu diễn hai tập hợp trên trục số. Phần giao chung của nửa khoảng âm 2 đến 3 và nửa khoảng 1 đến 5 là khoảng mở 1 đến 3."
+      },
+      Q_iqr: {
+        part: "P1",
+        title: "Khoảng tứ phân vị",
+        caption: "8 số liệu chia đôi: Q₁ = 4, Q₃ = 11",
+        prompt: "Cho mẫu số liệu đã sắp xếp không giảm: $2; 3; 5; 7; 8; 10; 12; 13$. Khoảng tứ phân vị của mẫu số liệu bằng?",
+        steps: [
+          { label: "Bước 1", html: "Mẫu có $n = 8$ (chẵn), chia làm 2 nửa đều nhau." },
+          { label: "Bước 2", html: "Nửa trái $2;\,3;\,5;\,7$ cho $Q_1 = \\dfrac{3+5}{2} = 4$." },
+          { label: "Bước 3", html: "Nửa phải $8;\,10;\,12;\,13$ cho $Q_3 = \\dfrac{10+12}{2} = 11$." },
+          { label: "Bước 4", html: "Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 11 - 4 = 7$." }
+        ],
+        voiceBody: "Với 8 số liệu đã sắp xếp, chia đôi thành 2 nửa. Quy một bằng 4, quy ba bằng 11. Vậy khoảng tứ phân vị bằng 11 trừ 4 bằng 7."
+      },
+
+      /* ---------- PHẦN II (4 BÀI ĐÚNG/SAI) ---------- */
+      II_trig: {
+        part: "P2",
+        title: "Hệ thức lượng trong tam giác ABC",
+        caption: "Đường cao h = b·sin A • Đối chiếu sin A và cos A",
+        prompt: "Cho $\\triangle ABC$ có $BC=a$, $CA=b$, $AB=c$ và diện tích $S$. Xét tính đúng/sai của các mệnh đề sau:",
+        items: [
+          { k: "a)", txt: "$\\sin^2 A + \\cos^2 A = 1.$", ok: true },
+          { k: "b)", txt: "$\\sin\\left(A+B\\right) = \\sin C.$", ok: true },
+          { k: "c)", txt: "$a^2 = b^2 + c^2 - 2bc\\cos A.$", ok: true },
+          { k: "d)", txt: "$S = \\dfrac{1}{2}bc\\cos A.$", ok: false }
+        ],
+        steps: [
+          { label: "Ý a) ĐÚNG", html: "Hằng đẳng thức lượng giác cơ bản: $\\sin^2 A + \\cos^2 A = 1$." },
+          { label: "Ý b) ĐÚNG", html: "Do $A+B = 180^\\circ - C$ nên $\\sin\\left(A+B\\right)=\\sin\\left(180^\\circ-C\\right)=\\sin C$." },
+          { label: "Ý c) ĐÚNG", html: "Định lí côsin trong tam giác $ABC$." },
+          { label: "Ý d) SAI", html: "Công thức đúng là $S = \\dfrac{1}{2}bc\\sin A$, không phải $\\cos A$." }
+        ],
+        shortAns: "Đ – Đ – Đ – S",
+        voiceBody: "Ý a đúng theo hằng đẳng thức cơ bản. Ý b đúng vì A cộng B bù với C. Ý c đúng theo định lí côsin. Ý d sai vì công thức diện tích phải là một phần hai b c sin A chứ không phải cốt A."
+      },
+      II_para: {
+        part: "P2",
+        title: "Hình bình hành $ABCD$ trong mặt phẳng $Oxy$",
+        caption: "AB và CD ngược hướng • AD = BC = (1; 2)",
+        prompt: "Trong mặt phẳng tọa độ $Oxy$, cho hình bình hành $ABCD$ biết $A(1;\\,1)$, $B(4;\\,1)$, $D(2;\\,3)$.",
+        items: [
+          { k: "a)", txt: "$\\overrightarrow{AB} = \\overrightarrow{CD}$.", ok: false },
+          { k: "b)", txt: "$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.", ok: true },
+          { k: "c)", txt: "$\\overrightarrow{AD} = (1;\\,2)$.", ok: true },
+          { k: "d)", txt: "$\\overrightarrow{AD}\\cdot\\overrightarrow{BC} = 5$.", ok: true }
+        ],
+        steps: [
+          { label: "Ý a) SAI", html: "Trong hình bình hành $ABCD$, $\\overrightarrow{AB}=\\overrightarrow{DC}=-\\overrightarrow{CD}$ (ngược hướng $\\overrightarrow{CD}$)." },
+          { label: "Ý b) ĐÚNG", html: "Quy tắc hình bình hành: $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$." },
+          { label: "Ý c) ĐÚNG", html: "$\\overrightarrow{AD}=\\left(2-1;\\, 3-1\\right)=(1;\\,2)$." },
+          { label: "Ý d) ĐÚNG", html: "Vì $\\overrightarrow{BC}=\\overrightarrow{AD}=(1;\\,2)$ nên $\\overrightarrow{AD}\\cdot\\overrightarrow{BC}=1\\cdot 1+2\\cdot 2=5$." }
+        ],
+        shortAns: "S – Đ – Đ – Đ",
+        voiceBody: "Ý a sai vì véc-tơ A B ngược hướng với véc-tơ C D. Ý b đúng theo quy tắc hình bình hành. Ý c đúng, véc-tơ A D bằng 1, 2. Ý d đúng, tích vô hướng A D nhân B C bằng 5."
+      },
+      II_stats: {
+        part: "P2",
+        title: "Phân tích mẫu số liệu số cuốn sách",
+        caption: "Trung bình x̄ = 6, Q₁ = 5, Q₃ = 7, phương sai s² = 1,5",
+        prompt: "Số cuốn sách mà 8 học sinh đọc trong một học kì là: $4; 5; 5; 6; 6; 7; 7; 8$.",
+        items: [
+          { k: "a)", txt: "Số trung bình của mẫu số liệu bằng $6$.", ok: true },
+          { k: "b)", txt: "Trung vị bằng $6$ và $Q_1 = 5{,}5$.", ok: false },
+          { k: "c)", txt: "Khoảng biến thiên $4$ và $\\Delta_Q = 2$.", ok: true },
+          { k: "d)", txt: "Phương sai của mẫu số liệu bằng $2$.", ok: false }
+        ],
+        steps: [
+          { label: "Ý a) ĐÚNG", html: "$\\bar{x} = \\dfrac{4+5+5+6+6+7+7+8}{8} = \\dfrac{48}{8} = 6$." },
+          { label: "Ý b) SAI", html: "$Q_2 = \\dfrac{6+6}{2}=6$, nhưng nửa trái $4;\,5;\,5;\,6$ cho $Q_1 = \\dfrac{5+5}{2} = 5 \\ne 5{,}5$." },
+          { label: "Ý c) ĐÚNG", html: "$R = 8 - 4 = 4$; nửa phải $6;\,7;\,7;\,8$ cho $Q_3 = 7 \\Rightarrow \\Delta_Q = 7 - 5 = 2$." },
+          { label: "Ý d) SAI", html: "$s^2 = \\dfrac{\\left(4-6\\right)^2 + 2\\left(5-6\\right)^2 + 2\\left(6-6\\right)^2 + 2\\left(7-6\\right)^2 + \\left(8-6\\right)^2}{8} = \\dfrac{12}{8} = 1{,}5 \\ne 2$." }
+        ],
+        shortAns: "Đ – S – Đ – S",
+        voiceBody: "Ý a đúng, số trung bình bằng 6. Ý b sai vì tứ phân vị thứ nhất bằng 5, không phải 5 phẩy 5. Ý c đúng, khoảng biến thiên là 4 và khoảng tứ phân vị là 2. Ý d sai vì phương sai bằng 1 phẩy 5."
+      },
+      II_lp: {
+        part: "P2",
+        title: "Miền nghiệm & tối ưu hàm F = 2x + y",
+        caption: "Kéo thanh trượt để quan sát đường 2x + y = k quét qua O, B, A",
+        prompt: "Cho hệ bất phương trình $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\end{cases}$. Gọi $D$ là miền nghiệm của hệ.",
+        items: [
+          { k: "a)", txt: "$x+y \\le 4$ là BPT bậc nhất hai ẩn.", ok: true },
+          { k: "b)", txt: "Cặp số $\\left(3;2\\right)$ là một nghiệm của hệ.", ok: false },
+          { k: "c)", txt: "$D$ là tam giác $OAB$, kể cả các cạnh.", ok: true },
+          { k: "d)", txt: "Trên $D$, $F=2x+y$ có GTNN $0$, GTLN $4$.", ok: false }
+        ],
+        steps: [
+          { label: "Ý a) ĐÚNG", html: "$x + y \\le 4$ đúng dạng $ax + by \\le c$." },
+          { label: "Ý b) SAI", html: "Thay $\\left(3;2\\right)$ được $3+2=5>4$ (vô lí)." },
+          { label: "Ý c) ĐÚNG", html: "Miền $D$ là miền tam giác có các đỉnh $O\\left(0;0\\right)$, $A\\left(4;0\\right)$, $B\\left(0;4\\right)$, kể cả các cạnh." },
+          { label: "Ý d) SAI", html: "$F\\left(0;0\\right)=0$, $F\\left(0;4\\right)=4$, <strong class='text-[#f4d03f]'>$F\\left(4;0\\right)=8$</strong>. Vậy GTNN $=0$, GTLN $=8 \\ne 4$." }
+        ],
+        shortAns: "Đ – S – Đ – S",
+        voiceBody: "Ý a đúng. Ý b sai vì 3 cộng 2 bằng 5 lớn hơn 4. Ý c đúng, miền nghiệm là tam giác đóng O A B. Ý d sai vì giá trị lớn nhất của F bằng 8 tại điểm A tọa độ 4, 0 chứ không phải 4."
+      },
+
+      /* ---------- PHẦN III (6 BÀI TRẢ LỜI NGẮN) ---------- */
+      III_vecM: {
+        part: "P3",
+        title: "Tìm tọa độ điểm $M$ từ đẳng thức vectơ",
+        caption: "Điểm M(5,5 ; -1,5) thỏa mãn MA + 2MB = MC",
+        prompt: "Cho $A(1;\\,-2)$, $B(4;\\,1)$, $C(-2;\\,3)$. Điểm $M(x;\\,y)$ thỏa mãn $\\overrightarrow{MA}+2\\overrightarrow{MB}=\\overrightarrow{MC}$. Tính $x+y$?",
+        steps: [
+          { label: "Bước 1", html: "Hoành độ: $(1-x)+2(4-x) = -2-x \\Rightarrow 9-3x = -2-x \\Rightarrow x = \\dfrac{11}{2}$." },
+          { label: "Bước 2", html: "Tung độ: $(-2-y)+2(1-y) = 3-y \\Rightarrow -3y = 3-y \\Rightarrow y = -\\dfrac{3}{2}$." },
+          { label: "Bước 3", html: "Suy ra $x+y = \\dfrac{11}{2} + \\left(-\\dfrac{3}{2}\\right) = \\mathbf{4}$." }
+        ],
+        shortAns: "4",
+        voiceBody: "Thiết lập phương trình tọa độ từ đẳng thức véc-tơ M A cộng 2 M B bằng M C. Ta tìm được x bằng 11 phần 2 và y bằng âm 3 phần 2. Cộng lại được x cộng y bằng 4."
+      },
+      III_quartile: {
+        part: "P3",
+        title: "Tính Q₁ + Q₃ − Q₂ của mẫu 9 số liệu",
+        caption: "Q₁ = 27,5 • Q₂ = 35 • Q₃ = 47,5",
+        prompt: "Số phút tự học Toán mỗi ngày của 9 học sinh: $20; 25; 30; 30; 35; 40; 45; 50; 60$. Tính $Q_1+Q_3-Q_2$?",
+        steps: [
+          { label: "Bước 1", html: "$n = 9$ (lẻ), trung vị $Q_2 = x_5 = 35$." },
+          { label: "Bước 2", html: "Nửa trái $20;\,25;\,30;\,30$ $\\Rightarrow Q_1 = \\dfrac{25+30}{2} = 27{,}5$." },
+          { label: "Bước 3", html: "Nửa phải $40;\,45;\,50;\,60$ $\\Rightarrow Q_3 = \\dfrac{45+50}{2} = 47{,}5$." },
+          { label: "Bước 4", html: "$Q_1 + Q_3 - Q_2 = 27{,}5 + 47{,}5 - 35 = \\mathbf{40}$." }
+        ],
+        shortAns: "40",
+        voiceBody: "Với 9 số liệu, trung vị quy hai bằng 35. Nửa trái cho quy một bằng 27 phẩy 5, nửa phải cho quy ba bằng 47 phẩy 5. Vậy quy một cộng quy ba trừ quy hai bằng 40."
+      },
+      III_equi: {
+        part: "P3",
+        title: "Độ dài $\\left|\\overrightarrow{AB}+\\overrightarrow{AC}\\right|$ trong tam giác đều",
+        caption: "Hình bình hành ABDC • |AB + AC| = AD = 6√3",
+        prompt: "Cho tam giác đều $ABC$ cạnh bằng $6$. Tính $\\left|\\overrightarrow{AB}+\\overrightarrow{AC}\\right|$ (làm tròn đến hàng phần mười).",
+        steps: [
+          { label: "Bước 1", html: "Gọi $M$ là trung điểm $BC$. Theo quy tắc trung điểm: $\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AM}$." },
+          { label: "Bước 2", html: "Đường cao tam giác đều cạnh $6$: $AM = \\dfrac{6\\sqrt{3}}{2} = 3\\sqrt{3}$." },
+          { label: "Bước 3", html: "$\\left|\\overrightarrow{AB}+\\overrightarrow{AC}\\right| = \\left|2\\overrightarrow{AM}\\right| = 2AM = 6\\sqrt{3} \\approx 10{,}392 \\approx \\mathbf{10{,}4}$." }
+        ],
+        shortAns: "10,4",
+        voiceBody: "Gọi M là trung điểm B C. Ta có véc-tơ A B cộng véc-tơ A C bằng 2 lần véc-tơ A M. Đường cao tam giác đều cạnh 6 là 3 căn 3, nên độ dài cần tìm là 6 căn 3, làm tròn được 10 phẩy 4."
+      },
+      III_river: {
+        part: "P3",
+        title: "Định lí sin – Khoảng cách qua sông",
+        caption: "Tam giác ABC: AB = 80 m, góc A = 60°, góc B = 45°, góc C = 75°",
+        prompt: "Đo khoảng cách từ $A$ đến $C$ bên kia sông: chọn $B$ cùng bờ $A$, đo $AB=80\\text{ m}$, $\\widehat{CAB}=60^\\circ$, $\\widehat{ABC}=45^\\circ$. Tính $AC$ theo mét (làm tròn đến hàng phần mười).",
+        steps: [
+          { label: "Bước 1", html: "$\\widehat{ACB} = 180^\\circ - \\left(60^\\circ + 45^\\circ\\right) = 75^\\circ$." },
+          { label: "Bước 2", html: "Áp dụng định lí sin: $$AC = \\dfrac{AB\\cdot\\sin 45^\\circ}{\\sin 75^\\circ} = \\dfrac{80\\cdot\\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{2}\\left(\\sqrt{3}+1\\right)}{4}} = 80\\left(\\sqrt{3}-1\\right)$$" },
+          { label: "Bước 3", html: "$AC \\approx 58{,}564 \\approx \\mathbf{58{,}6\\text{ m}}$." }
+        ],
+        shortAns: "58,6",
+        voiceBody: "Tính góc A C B bằng 75 độ. Áp dụng định lí sin, A C bằng 80 nhân sin 45 độ chia sin 75 độ, rút gọn bằng 80 nhân căn 3 trừ 1, làm tròn được 58 phẩy 6 mét."
+      },
+      III_std: {
+        part: "P3",
+        title: "Độ lệch chuẩn của mẫu số liệu",
+        caption: "Các ô vuông bình phương độ lệch quanh x̄ = 5",
+        prompt: "Cho mẫu số liệu $2; 4; 4; 6; 9$. Tính độ lệch chuẩn (làm tròn đến hàng phần trăm).",
+        steps: [
+          { label: "Bước 1", html: "Số trung bình: $\\bar{x} = \\dfrac{2+4+4+6+9}{5} = 5$." },
+          { label: "Bước 2", html: "Phương sai: $s^2 = \\dfrac{\\left(2-5\\right)^2+2\\left(4-5\\right)^2+\\left(6-5\\right)^2+\\left(9-5\\right)^2}{5} = \\dfrac{9+2+1+16}{5} = 5{,}6$." },
+          { label: "Bước 3", html: "Độ lệch chuẩn: $s = \\sqrt{5{,}6} \\approx 2{,}3664 \\approx \\mathbf{2{,}37}$." }
+        ],
+        shortAns: "2,37",
+        voiceBody: "Số trung bình của 5 số liệu là 5. Phương sai bằng 28 chia 5 bằng 5 phẩy 6. Độ lệch chuẩn là căn bậc hai của 5 phẩy 6, làm tròn đến hàng phần trăm được 2 phẩy 37."
+      },
+      III_lp: {
+        part: "P3",
+        title: "Bài toán tối ưu hóa lợi nhuận",
+        caption: "Kéo thanh trượt F để quét đường đẳng lợi 0,3x + 0,4y = F qua tứ giác ABCD",
+        prompt: "Sản xuất loại A (2h máy I, 1h máy II, lãi $0{,}3$ triệu) và loại B (1h máy I, 2h máy II, lãi $0{,}4$ triệu). Máy I $\\le 100\\text{ h}$, máy II $\\le 80\\text{ h}$, $x\\ge 10$, $y\\ge 10$ ($x,y\\in\\mathbb{N}$). Tính lợi nhuận lớn nhất (triệu đồng).",
+        steps: [
+          { label: "Bước 1", html: "Hệ: $\\begin{cases} 2x+y\\le 100 \\\\ x+2y\\le 80 \\\\ x\\ge 10,\\ y\\ge 10 \\end{cases}$, hàm mục tiêu $F\\left(x,y\\right) = 0{,}3x + 0{,}4y$." },
+          { label: "Bước 2", html: "4 đỉnh nguyên: $A\\left(10;10\\right)\\to 7$; $B\\left(45;10\\right)\\to 17{,}5$; <strong class='text-[#52d681]'>$C\\left(40;20\\right)\\to 20$</strong>; $D\\left(10;35\\right)\\to 17$." },
+          { label: "Bước 3", html: "Vậy $F_{\\max} = \\mathbf{20}$ triệu đồng (khi $x = 40,\\ y = 20$)." }
+        ],
+        shortAns: "20",
+        voiceBody: "Miền nghiệm là tứ giác A B C D có bốn đỉnh đều nguyên. Tính lợi nhuận tại từng đỉnh, lớn nhất đạt được tại điểm C tọa độ 40, 20 với lợi nhuận tối đa là 20 triệu đồng."
+      }
+    };
+
+    /* =====================================================================
+       2. ĐỊNH DẠNG HIỂN THỊ PHƯƠNG ÁN A/B/C/D BẰNG KATEX CHUẨN
+       ===================================================================== */
+    const OPTION_TEX = {
+      Q_mode: {
+        "6.": "$6$.", "7.": "$7$.", "8.": "$8$.", "5.": "$5$."
+      },
+      Q_round: {
+        "12,3.": "$12{,}3$.", "12,4.": "$12{,}4$.", "12,35.": "$12{,}35$.", "12,34.": "$12{,}34$."
+      },
+      Q_cos_lake: {
+        "13 km.": "$13\\text{ km}$.", "√129 km.": "$\\sqrt{129}\\text{ km}$.", "7 km.": "$7\\text{ km}$.", "√69 km.": "$\\sqrt{69}\\text{ km}$."
+      },
+      Q_sys_pt: {
+        "Q(1;-1).": "$Q(1;\\,-1)$.", "N(-1;2).": "$N(-1;\\,2)$.", "P(2;2).": "$P(2;\\,2)$.", "M(2;3).": "$M(2;\\,3)$."
+      },
+      Q_neg: {
+        "Mọi số thực đều có bình phương âm.": "Mọi số thực đều có bình phương âm.",
+        "Có ít nhất một số thực có bình phương không âm.": "Có ít nhất một số thực có bình phương không âm.",
+        "Có ít nhất một số thực có bình phương âm.": "Có ít nhất một số thực có bình phương âm.",
+        "Mọi số thực đều có bình phương dương.": "Mọi số thực đều có bình phương dương."
+      },
+      Q_cos120: {
+        "-1/2.": "$-\\dfrac{1}{2}$.", "-√3/2.": "$-\\dfrac{\\sqrt{3}}{2}$.", "1/2.": "$\\dfrac{1}{2}$.", "√3/2.": "$\\dfrac{\\sqrt{3}}{2}$."
+      },
+      Q_bpt_sol: {
+        "(-1;0).": "$(-1;\\,0)$.", "(1;0).": "$(1;\\,0)$.", "(0;0).": "$(0;\\,0)$.", "(1;1).": "$(1;\\,1)$."
+      },
+      Q_sq_vec: {
+        "BA·BD = -a².": "$\\overrightarrow{BA}\\cdot\\overrightarrow{BD}=-a^2$.",
+        "AC·BD = a²√2.": "$\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=a^2\\sqrt{2}$.",
+        "AC·BC = a².": "$\\overrightarrow{AC}\\cdot\\overrightarrow{BC}=a^2$.",
+        "(AB, BD) = 45°.": "$\\left(\\overrightarrow{AB},\\,\\overrightarrow{BD}\\right)=45^\\circ$."
+      },
+      Q_3pt: {
+        "AB + BC = AC.": "$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$.",
+        "AB + AC = BC.": "$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}$.",
+        "AB - BC = AC.": "$\\overrightarrow{AB}-\\overrightarrow{BC}=\\overrightarrow{AC}$.",
+        "AB + BC = CA.": "$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{CA}$."
+      },
+      Q_vec_coord: {
+        "(5;1).": "$(5;\\,1)$.", "(5;-5).": "$(5;\\,-5)$.", "(-5;5).": "$(-5;\\,5)$.", "(3;1).": "$(3;\\,1)$."
+      },
+      Q_set_int: {
+        "[1;3).": "$[1;\\,3)$.", "[-2;5].": "$[-2;\\,5]$.", "(1;3).": "$(1;\\,3)$.", "(1;3].": "$(1;\\,3]$."
+      },
+      Q_iqr: {
+        "11.": "$11$.", "7,5.": "$7{,}5$.", "4.": "$4$.", "7.": "$7$."
+      }
+    };
+
+    /* =====================================================================
+       3. BẢNG ÁNH XẠ HOÁN VỊ CHÍNH XÁC CHO 4 MÃ ĐỀ (EXAM_CODES)
+       ===================================================================== */
+    const EXAM_CODES = {
+      "0106": {
+        P1: [
+          { id: "Q_mode", opts: ["6.", "7.", "8.", "5."], ans: "A" },
+          { id: "Q_round", opts: ["12,3.", "12,4.", "12,35.", "12,34."], ans: "C" },
+          { id: "Q_cos_lake", opts: ["13 km.", "√129 km.", "7 km.", "√69 km."], ans: "C" },
+          { id: "Q_sys_pt", opts: ["Q(1;-1).", "N(-1;2).", "P(2;2).", "M(2;3)."], ans: "C" },
+          { id: "Q_neg", opts: ["Mọi số thực đều có bình phương âm.", "Có ít nhất một số thực có bình phương không âm.", "Có ít nhất một số thực có bình phương âm.", "Mọi số thực đều có bình phương dương."], ans: "C" },
+          { id: "Q_cos120", opts: ["-1/2.", "-√3/2.", "1/2.", "√3/2."], ans: "A" },
+          { id: "Q_bpt_sol", opts: ["(-1;0).", "(1;0).", "(0;0).", "(1;1)."], ans: "B" },
+          { id: "Q_sq_vec", opts: ["BA·BD = -a².", "AC·BD = a²√2.", "AC·BC = a².", "(AB, BD) = 45°."], ans: "C" },
+          { id: "Q_3pt", opts: ["AB + BC = AC.", "AB + AC = BC.", "AB - BC = AC.", "AB + BC = CA."], ans: "A" },
+          { id: "Q_vec_coord", opts: ["(5;1).", "(5;-5).", "(-5;5).", "(3;1)."], ans: "B" },
+          { id: "Q_set_int", opts: ["[1;3).", "[-2;5].", "(1;3).", "(1;3]."], ans: "C" },
+          { id: "Q_iqr", opts: ["11.", "7,5.", "4.", "7."], ans: "D" }
+        ],
+        P2: ["II_trig", "II_para", "II_stats", "II_lp"],
+        P3: ["III_vecM", "III_quartile", "III_equi", "III_river", "III_std", "III_lp"]
+      },
+      "0107": {
+        P1: [
+          { id: "Q_cos_lake", opts: ["7 km.", "√129 km.", "13 km.", "√69 km."], ans: "A" },
+          { id: "Q_neg", opts: ["Mọi số thực đều có bình phương âm.", "Có ít nhất một số thực có bình phương âm.", "Mọi số thực đều có bình phương dương.", "Có ít nhất một số thực có bình phương không âm."], ans: "B" },
+          { id: "Q_sq_vec", opts: ["AC·BD = a²√2.", "BA·BD = -a².", "(AB, BD) = 45°.", "AC·BC = a²."], ans: "D" },
+          { id: "Q_3pt", opts: ["AB + AC = BC.", "AB - BC = AC.", "AB + BC = CA.", "AB + BC = AC."], ans: "D" },
+          { id: "Q_vec_coord", opts: ["(5;-5).", "(3;1).", "(-5;5).", "(5;1)."], ans: "A" },
+          { id: "Q_mode", opts: ["6.", "8.", "5.", "7."], ans: "A" },
+          { id: "Q_set_int", opts: ["[1;3).", "(1;3].", "[-2;5].", "(1;3)."], ans: "D" },
+          { id: "Q_round", opts: ["12,3.", "12,35.", "12,4.", "12,34."], ans: "B" },
+          { id: "Q_iqr", opts: ["4.", "7.", "11.", "7,5."], ans: "B" },
+          { id: "Q_cos120", opts: ["-√3/2.", "√3/2.", "1/2.", "-1/2."], ans: "D" },
+          { id: "Q_bpt_sol", opts: ["(1;0).", "(0;0).", "(1;1).", "(-1;0)."], ans: "A" },
+          { id: "Q_sys_pt", opts: ["Q(1;-1).", "N(-1;2).", "M(2;3).", "P(2;2)."], ans: "D" }
+        ],
+        P2: ["II_stats", "II_trig", "II_lp", "II_para"],
+        P3: ["III_vecM", "III_lp", "III_river", "III_std", "III_quartile", "III_equi"]
+      },
+      "0108": {
+        P1: [
+          { id: "Q_bpt_sol", opts: ["(-1;0).", "(0;0).", "(1;1).", "(1;0)."], ans: "D" },
+          { id: "Q_sq_vec", opts: ["(AB, BD) = 45°.", "BA·BD = -a².", "AC·BD = a²√2.", "AC·BC = a²."], ans: "D" },
+          { id: "Q_neg", opts: ["Mọi số thực đều có bình phương dương.", "Có ít nhất một số thực có bình phương âm.", "Mọi số thực đều có bình phương âm.", "Có ít nhất một số thực có bình phương không âm."], ans: "B" },
+          { id: "Q_iqr", opts: ["4.", "11.", "7.", "7,5."], ans: "C" },
+          { id: "Q_round", opts: ["12,35.", "12,4.", "12,3.", "12,34."], ans: "A" },
+          { id: "Q_vec_coord", opts: ["(5;-5).", "(-5;5).", "(3;1).", "(5;1)."], ans: "A" },
+          { id: "Q_cos120", opts: ["-1/2.", "-√3/2.", "1/2.", "√3/2."], ans: "A" },
+          { id: "Q_sys_pt", opts: ["Q(1;-1).", "P(2;2).", "N(-1;2).", "M(2;3)."], ans: "B" },
+          { id: "Q_set_int", opts: ["[-2;5].", "(1;3).", "(1;3].", "[1;3)."], ans: "B" },
+          { id: "Q_3pt", opts: ["AB + BC = CA.", "AB - BC = AC.", "AB + BC = AC.", "AB + AC = BC."], ans: "C" },
+          { id: "Q_mode", opts: ["7.", "8.", "6.", "5."], ans: "C" },
+          { id: "Q_cos_lake", opts: ["13 km.", "7 km.", "√69 km.", "√129 km."], ans: "B" }
+        ],
+        P2: ["II_trig", "II_stats", "II_lp", "II_para"],
+        P3: ["III_vecM", "III_std", "III_river", "III_equi", "III_quartile", "III_lp"]
+      },
+      "0109": {
+        P1: [
+          { id: "Q_bpt_sol", opts: ["(-1;0).", "(1;0).", "(1;1).", "(0;0)."], ans: "B" },
+          { id: "Q_mode", opts: ["7.", "6.", "5.", "8."], ans: "B" },
+          { id: "Q_vec_coord", opts: ["(3;1).", "(-5;5).", "(5;1).", "(5;-5)."], ans: "D" },
+          { id: "Q_set_int", opts: ["(1;3).", "(1;3].", "[-2;5].", "[1;3)."], ans: "A" },
+          { id: "Q_iqr", opts: ["4.", "11.", "7,5.", "7."], ans: "D" },
+          { id: "Q_cos120", opts: ["√3/2.", "1/2.", "-√3/2.", "-1/2."], ans: "D" },
+          { id: "Q_sq_vec", opts: ["AC·BD = a²√2.", "(AB, BD) = 45°.", "AC·BC = a².", "BA·BD = -a²."], ans: "C" },
+          { id: "Q_neg", opts: ["Có ít nhất một số thực có bình phương âm.", "Mọi số thực đều có bình phương âm.", "Mọi số thực đều có bình phương dương.", "Có ít nhất một số thực có bình phương không âm."], ans: "A" },
+          { id: "Q_sys_pt", opts: ["P(2;2).", "Q(1;-1).", "M(2;3).", "N(-1;2)."], ans: "A" },
+          { id: "Q_round", opts: ["12,4.", "12,3.", "12,35.", "12,34."], ans: "C" },
+          { id: "Q_3pt", opts: ["AB + BC = AC.", "AB + AC = BC.", "AB - BC = AC.", "AB + BC = CA."], ans: "A" },
+          { id: "Q_cos_lake", opts: ["7 km.", "√69 km.", "√129 km.", "13 km."], ans: "A" }
+        ],
+        P2: ["II_trig", "II_lp", "II_stats", "II_para"],
+        P3: ["III_equi", "III_quartile", "III_river", "III_vecM", "III_std", "III_lp"]
+      }
+    };
+
+    const ALL_CODES = ["0106", "0107", "0108", "0109"];
+
+    /* Build 24 scenes dynamically for any exam code */
+    function buildScenesForCode(code) {
+      const cfg = EXAM_CODES[code];
+      const scenes = [];
+
+      // Cảnh 1 (index 0): Intro
+      scenes.push({
+        kind: "intro",
+        part: "INTRO",
+        badge: `MỞ ĐẦU • MÃ ĐỀ ${code}`,
+        group: "THPT Marie Curie • HK1 2026–2027",
+        title: `Giải chi tiết Mã đề ${code} – Toán 10`,
+        caption: `Cấu trúc đề thi • 22 câu • 90 phút`,
+        prompt: `
+          <p class="text-slate-300 mb-3">Sở GD&amp;ĐT TP.HCM • <strong>Trường THPT Marie Curie</strong> • Kỳ kiểm tra cuối HK1 năm học 2026–2027 • Thời gian: 90 phút • <span class="text-[#f4d03f] font-bold">Mã đề ${code}</span></p>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30">
+              <div class="font-badge text-lg font-bold text-[#58c4dd]">PHẦN I</div>
+              <div class="text-xs text-slate-300">12 câu (0,25đ)</div>
+              <div class="text-xs text-[#f4d03f] font-bold">3,0 điểm</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30">
+              <div class="font-badge text-lg font-bold text-[#f4d03f]">PHẦN II</div>
+              <div class="text-xs text-slate-300">4 câu Đ/S</div>
+              <div class="text-xs text-[#f4d03f] font-bold">4,0 điểm</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+              <div class="font-badge text-lg font-bold text-[#52d681]">PHẦN III</div>
+              <div class="text-xs text-slate-300">6 câu (0,5đ)</div>
+              <div class="text-xs text-[#f4d03f] font-bold">3,0 điểm</div>
+            </div>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <button onclick="goToScene(1, true)" class="px-4 py-1.5 rounded-xl bg-[#52d681] hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg">
+              Bắt đầu ngay →
+            </button>
+          </div>
+        `,
+        options: "",
+        steps: [
+          { label: "Chuyển mã đề nhanh", html: "Dùng thanh <code>0106 | 0107 | 0108 | 0109</code> ở trên cùng hoặc nhấn phím <code>1, 2, 3, 4</code> để đổi mã đề tức thì." },
+          { label: "Phím tắt", html: "<code>Space</code>: Phát/Dừng • <code>← / →</code>: Đổi cảnh • <code>R</code>: Phát lại hoạt ảnh • <code>F</code>: Toàn màn hình." }
+        ],
+        answerBadge: `SẴN SÀNG • MÃ ĐỀ ${code}`,
+        voice: `Chào mừng các em đến với bài giảng hoạt ảnh giải chi tiết đề kiểm tra cuối học kì 1 môn Toán lớp 10, trường THPT Marie Curie, năm học 2026 - 2027, mã đề ${code}. Đề gồm 3 phần với 22 câu hỏi. Chúng ta cùng bắt đầu ngay với Phần 1 nhé.`
+      });
+
+      // Cảnh 2–13: Phần I (12 câu)
+      cfg.P1.forEach((entry, i) => {
+        const q = BANK[entry.id];
+        const qNum = i + 1;
+        const letters = ["A", "B", "C", "D"];
+        const optsHtml = entry.opts.map((raw, idx) => {
+          const L = letters[idx];
+          const tex = (OPTION_TEX[entry.id] && OPTION_TEX[entry.id][raw]) || raw;
+          const isAns = L === entry.ans;
+          return `<div class="p-2 rounded-lg text-xs sm:text-sm transition ${
+            isAns
+              ? "bg-emerald-500/15 border border-emerald-400/55 text-[#52d681] font-semibold"
+              : "bg-slate-900/65 border border-slate-700/60 text-slate-200"
+          }"><span class="font-bold mr-1">${L}.</span>${tex}</div>`;
+        }).join("");
+
+        scenes.push({
+          kind: "question",
+          part: "P1",
+          qId: entry.id,
+          qNum,
+          badge: `PHẦN I • CÂU ${qNum} (${code})`,
+          group: "Trắc nghiệm 4 lựa chọn • 0,25 điểm",
+          title: q.title,
+          caption: q.caption,
+          prompt: q.prompt,
+          options: optsHtml,
+          note: entry.note || "",
+          steps: q.steps,
+          answerBadge: `ĐÁP ÁN: ${entry.ans}`,
+          ansShort: entry.ans,
+          voice: `Phần một, câu ${qNum}, mã đề ${code}. ${q.voiceBody} Ta chọn đáp án ${entry.ans}.`
+        });
+      });
+
+      // Cảnh 14–17: Phần II (4 câu Đ/S)
+      cfg.P2.forEach((id, i) => {
+        const q = BANK[id];
+        const qNum = i + 1;
+        const optsHtml = q.items.map(it => `
+          <div class="p-2 rounded-lg text-xs flex items-center justify-between gap-2 ${
+            it.ok ? "bg-emerald-500/10 border border-emerald-400/35" : "bg-rose-500/10 border border-rose-400/35"
+          }">
+            <span><strong>${it.k}</strong> ${it.txt}</span>
+            <strong class="${it.ok ? "text-[#52d681]" : "text-[#ff6b6b]"} shrink-0">${it.ok ? "Đúng" : "Sai"}</strong>
+          </div>
+        `).join("");
+
+        scenes.push({
+          kind: "question",
+          part: "P2",
+          qId: id,
+          qNum,
+          badge: `PHẦN II • CÂU ${qNum} (${code})`,
+          group: "Đúng / Sai (1ý 0,1 • 2ý 0,25 • 3ý 0,5 • 4ý 1,0đ)",
+          title: q.title,
+          caption: q.caption,
+          prompt: q.prompt,
+          options: optsHtml,
+          note: q.note || "",
+          steps: q.steps,
+          answerBadge: `ĐÁP ÁN: ${q.shortAns}`,
+          ansShort: q.shortAns,
+          voice: `Phần hai, câu ${qNum}, mã đề ${code}. ${q.voiceBody}`
+        });
+      });
+
+      // Cảnh 18–23: Phần III (6 câu trả lời ngắn)
+      cfg.P3.forEach((id, i) => {
+        const q = BANK[id];
+        const qNum = i + 1;
+        scenes.push({
+          kind: "question",
+          part: "P3",
+          qId: id,
+          qNum,
+          badge: `PHẦN III • CÂU ${qNum} (${code})`,
+          group: "Trả lời ngắn • 0,5 điểm",
+          title: q.title,
+          caption: q.caption,
+          prompt: q.prompt,
+          options: "",
+          note: q.note || "",
+          steps: q.steps,
+          answerBadge: `ĐÁP SỐ: ${q.shortAns}`,
+          ansShort: q.shortAns,
+          voice: `Phần ba, câu ${qNum}, mã đề ${code}. ${q.voiceBody} Đáp số là ${q.shortAns}.`
+        });
+      });
+
+      // Cảnh 24: Tổng kết & Bảng đáp án
+      const nextCode = ALL_CODES[(ALL_CODES.indexOf(code) + 1) % ALL_CODES.length];
+      const p1Row = cfg.P1.map((x, idx) => `${idx + 1}${x.ans}`).join(" · ");
+      const p2Row = cfg.P2.map((id, idx) => `C${idx + 1}: <strong>${BANK[id].shortAns.replace(/\s*–\s*/g, "-")}</strong>`).join(" • ");
+      const p3Row = cfg.P3.map((id, idx) => `C${idx + 1}: <strong>${BANK[id].shortAns}</strong>`).join(" • ");
+
+      scenes.push({
+        kind: "outro",
+        part: "OUTRO",
+        badge: `TỔNG KẾT • MÃ ĐỀ ${code}`,
+        group: "Bảng đáp án & bẫy sai thường gặp",
+        title: `Tổng kết đáp án Mã đề ${code}`,
+        caption: "Hoàn thành 22 câu • Tổng điểm 10,0",
+        prompt: `
+          <div class="flex flex-col gap-2 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-cyan-400/30">
+              <div class="text-[#58c4dd] font-bold mb-1">Phần I (1–12):</div>
+              <div class="font-badge tracking-wide text-slate-100 text-base">${p1Row}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-400/30">
+              <div class="text-[#f4d03f] font-bold mb-1">Phần II (Đúng/Sai):</div>
+              <div class="text-slate-100">${p2Row}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-emerald-400/30">
+              <div class="text-[#52d681] font-bold mb-1">Phần III (Trả lời ngắn):</div>
+              <div class="text-emerald-200">${p3Row}</div>
+            </div>
+            <div class="mt-1 flex justify-end">
+              <button onclick="switchCode('${nextCode}')" class="px-3.5 py-1.5 rounded-xl bg-[#f4d03f] hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                Chuyển sang Mã đề ${nextCode} →
+              </button>
+            </div>
+          </div>
+        `,
+        options: "",
+        steps: [
+          { label: "Bẫy sai 1", html: "Công thức diện tích tam giác là $S = \\frac{1}{2}bc\\sin A$, rất dễ đọc nhầm thành $\\cos A$." },
+          { label: "Bẫy sai 2", html: "Trong hình bình hành $ABCD$, $\\overrightarrow{AB} = \\overrightarrow{DC} = -\\overrightarrow{CD}$ (không phải $\\overrightarrow{AB}=\\overrightarrow{CD}$)." },
+          { label: "Bẫy sai 3", html: "Tính $Q_1$ nửa trái $4;\,5;\,5;\,6$ bằng $5$ và phương sai chia $n=8$ (SGK Toán 10) được $1{,}5$." }
+        ],
+        answerBadge: `HOÀN THÀNH • ${code}`,
+        voice: `Trên đây là bảng tổng kết đáp án đầy đủ của mã đề ${code}. Chúc các em ôn tập thật tốt và đạt điểm cao trong kì kiểm tra cuối học kì 1.`
+      });
+
+      return scenes;
+    }
+
+    /* =====================================================================
+       4. ĐỒ HỌA SVG HOẠT ẢNH RIÊNG CHO TỪNG BÀI TOÁN (22 HÌNH + INTRO/OUTRO)
+       ===================================================================== */
+    function svgVec(x, y, label, color, fontSize = 14) {
+      const w = Math.max(18, label.length * fontSize * 0.68 + 6);
+      const ay = y - fontSize * 0.96;
+      const x1 = x - w / 2;
+      const x2 = x + w / 2;
+      return `<g>
+        <line x1="${x1}" y1="${ay}" x2="${x2 - 4}" y2="${ay}" stroke="${color}" stroke-width="1.4" stroke-linecap="round"/>
+        <polygon points="${x2},${ay} ${x2 - 5},${ay - 3} ${x2 - 5},${ay + 3}" fill="${color}"/>
+        <text x="${x}" y="${y}" text-anchor="middle" fill="${color}" font-size="${fontSize}" font-weight="700" font-family="Be Vietnam Pro, sans-serif">${label}</text>
+      </g>`;
+    }
+
+    function renderVisualSVG(scene) {
+      if (scene.kind === "intro") {
+        return `
+        <svg viewBox="0 0 640 400" class="w-full h-full max-h-[450px]">
+          <defs>
+            <radialGradient id="introGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="320" cy="200" r="180" fill="url(#introGlow)"/>
+          <line x1="60" y1="200" x2="580" y2="200" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 6" class="anim-draw"/>
+          <line x1="320" y1="30" x2="320" y2="370" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 6" class="anim-draw"/>
+          <polygon points="140,305 500,305 385,95" fill="rgba(88,196,221,0.08)" stroke="#58c4dd" stroke-width="2.5" class="anim-draw"/>
+          <line x1="140" y1="305" x2="385" y2="95" stroke="#f4d03f" stroke-width="3" class="anim-draw anim-pulse-gold"/>
+          <circle cx="320" cy="200" r="82" fill="#0f172a" fill-opacity="0.92" stroke="#f4d03f" stroke-width="2.8" class="anim-pop"/>
+          <text x="320" y="182" text-anchor="middle" fill="#9aa7bc" font-family="Barlow Condensed" font-size="18" letter-spacing="4">MÃ ĐỀ</text>
+          <text x="320" y="226" text-anchor="middle" fill="#f4d03f" font-family="Barlow Condensed" font-size="52" font-weight="700" class="anim-pulse-gold">${currentCode}</text>
+          <text x="320" y="255" text-anchor="middle" fill="#58c4dd" font-family="Be Vietnam Pro" font-size="12">TOÁN 10 • HK1</text>
+        </svg>`;
+      }
+
+      if (scene.kind === "outro") {
+        return `
+        <svg viewBox="0 0 600 350" class="w-full h-full max-h-[400px]">
+          <text x="300" y="50" text-anchor="middle" fill="#f4d03f" font-family="Barlow Condensed" font-size="25" font-weight="700" letter-spacing="2">PHÂN BỔ ĐIỂM MÃ ĐỀ ${currentCode} (10,0 ĐIỂM)</text>
+          <rect x="85" y="220" width="115" height="75" rx="12" fill="#58c4dd" class="anim-pop"/>
+          <text x="142" y="206" text-anchor="middle" fill="#58c4dd" font-size="19" font-weight="700">3,0 đ</text>
+          <text x="142" y="322" text-anchor="middle" fill="#eef2f7" font-size="14">Phần I (12 câu)</text>
+
+          <rect x="242" y="150" width="115" height="145" rx="12" fill="#f4d03f" class="anim-pop"/>
+          <text x="300" y="136" text-anchor="middle" fill="#f4d03f" font-size="19" font-weight="700">4,0 đ</text>
+          <text x="300" y="322" text-anchor="middle" fill="#eef2f7" font-size="14">Phần II (4 câu)</text>
+
+          <rect x="400" y="220" width="115" height="75" rx="12" fill="#52d681" class="anim-pop"/>
+          <text x="457" y="206" text-anchor="middle" fill="#52d681" font-size="19" font-weight="700">3,0 đ</text>
+          <text x="457" y="322" text-anchor="middle" fill="#eef2f7" font-size="14">Phần III (6 câu)</text>
+        </svg>`;
+      }
+
+      switch (scene.qId) {
+        case "Q_mode":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[420px]">
+            <line x1="80" y1="305" x2="520" y2="305" stroke="#64748b" stroke-width="2"/>
+            <line x1="80" y1="75" x2="80" y2="305" stroke="#64748b" stroke-width="2"/>
+            <line x1="80" y1="115" x2="510" y2="115" stroke="#f4d03f" stroke-dasharray="5 5" stroke-opacity="0.35"/>
+            <text x="64" y="215" text-anchor="end" fill="#9aa7bc" font-size="14">1</text>
+            <text x="64" y="120" text-anchor="end" fill="#f4d03f" font-size="15" font-weight="700">2</text>
+            <rect x="125" y="210" width="66" height="95" rx="8" fill="#58c4dd" fill-opacity="0.6" class="anim-pop"/>
+            <rect x="225" y="115" width="66" height="190" rx="8" fill="#f4d03f" class="anim-pop anim-pulse-gold"/>
+            <rect x="325" y="210" width="66" height="95" rx="8" fill="#58c4dd" fill-opacity="0.6" class="anim-pop"/>
+            <rect x="425" y="210" width="66" height="95" rx="8" fill="#58c4dd" fill-opacity="0.6" class="anim-pop"/>
+            <text x="158" y="334" text-anchor="middle" fill="#eef2f7" font-size="18" font-weight="600">5</text>
+            <text x="258" y="334" text-anchor="middle" fill="#f4d03f" font-size="22" font-weight="700">6</text>
+            <text x="358" y="334" text-anchor="middle" fill="#eef2f7" font-size="18" font-weight="600">7</text>
+            <text x="458" y="334" text-anchor="middle" fill="#eef2f7" font-size="18" font-weight="600">8</text>
+            <text x="258" y="96" text-anchor="middle" fill="#52d681" font-size="16" font-weight="700">Mốt = 6 (2 lần)</text>
+          </svg>`;
+
+        case "Q_round":
+          return `
+          <svg viewBox="0 0 600 320" class="w-full h-full max-h-[370px]">
+            <line x1="70" y1="185" x2="530" y2="185" stroke="#64748b" stroke-width="3"/>
+            <line x1="100" y1="170" x2="100" y2="200" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="300" y1="160" x2="300" y2="210" stroke="#f4d03f" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="500" y1="170" x2="500" y2="200" stroke="#52d681" stroke-width="3"/>
+            <text x="100" y="232" text-anchor="middle" fill="#cbd5e1" font-size="17">12,340</text>
+            <text x="300" y="232" text-anchor="middle" fill="#f4d03f" font-size="16">12,345</text>
+            <text x="500" y="232" text-anchor="middle" fill="#52d681" font-size="19" font-weight="700">12,35</text>
+            <circle cx="340" cy="185" r="10" fill="#58c4dd" class="anim-pop anim-pulse-cyan"/>
+            <text x="340" y="158" text-anchor="middle" fill="#58c4dd" font-size="16" font-weight="700">12,346</text>
+            <path d="M 345 168 Q 422 92 496 168" fill="none" stroke="#52d681" stroke-width="3.5" stroke-dasharray="8 4" class="anim-draw"/>
+            <text x="424" y="110" text-anchor="middle" fill="#52d681" font-size="15" font-weight="700">Vượt mốc → Làm tròn lên</text>
+          </svg>`;
+
+        case "Q_cos_lake":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[420px]">
+            <ellipse cx="325" cy="155" rx="115" ry="60" fill="#0ea5e9" fill-opacity="0.24" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="2" transform="rotate(-12 325 155)"/>
+            <text x="325" y="160" text-anchor="middle" fill="#bae6fd" font-size="15" font-style="italic">Hồ nước</text>
+            <line x1="185" y1="300" x2="155" y2="110" stroke="#58c4dd" stroke-width="3.5" class="anim-draw"/>
+            <line x1="185" y1="300" x2="495" y2="230" stroke="#f4d03f" stroke-width="3.5" class="anim-draw"/>
+            <line x1="155" y1="110" x2="495" y2="230" stroke="#52d681" stroke-width="3.5" stroke-dasharray="10 5" class="anim-draw anim-pulse-cyan"/>
+            <path d="M 178 256 A 45 45 0 0 1 228 290" fill="none" stroke="#f4d03f" stroke-width="2.5"/>
+            <text x="225" y="270" fill="#f4d03f" font-size="16" font-weight="700">60°</text>
+            <text x="132" y="102" fill="#eef2f7" font-size="20" font-weight="700">A</text>
+            <text x="510" y="236" fill="#eef2f7" font-size="20" font-weight="700">B</text>
+            <text x="172" y="328" fill="#eef2f7" font-size="20" font-weight="700">C</text>
+            <text x="115" y="216" fill="#58c4dd" font-size="16" font-weight="700">5 km</text>
+            <text x="345" y="292" fill="#f4d03f" font-size="16" font-weight="700">8 km</text>
+            <rect x="290" y="105" width="96" height="30" rx="8" fill="#064e3b" stroke="#52d681"/>
+            <text x="338" y="125" text-anchor="middle" fill="#52d681" font-size="16" font-weight="700">AB = 7 km</text>
+          </svg>`;
+
+        case "Q_sys_pt":
+          return `
+          <svg viewBox="0 0 600 390" class="w-full h-full max-h-[430px]">
+            <polygon points="150,285 480,285 150,120" fill="#58c4dd" fill-opacity="0.2" stroke="#58c4dd" stroke-width="2.5" class="anim-pop"/>
+            <line x1="70" y1="285" x2="535" y2="285" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="150" y1="355" x2="150" y2="50" stroke="#94a3b8" stroke-width="2"/>
+            <text x="340" y="190" fill="#58c4dd" font-size="15" font-weight="700">x + 2y = 6</text>
+            <circle cx="205" cy="340" r="7" fill="#ff6b6b"/><text x="218" y="345" fill="#ff6b6b" font-size="14" font-weight="700">Q(1;-1) ✗</text>
+            <circle cx="95" cy="175" r="7" fill="#ff6b6b"/><text x="64" y="158" fill="#ff6b6b" font-size="14" font-weight="700">N(-1;2) ✗</text>
+            <circle cx="260" cy="120" r="7" fill="#ff6b6b"/><text x="275" y="120" fill="#ff6b6b" font-size="14" font-weight="700">M(2;3) ✗</text>
+            <circle cx="260" cy="175" r="9.5" fill="#52d681" stroke="#eef2f7" stroke-width="2" class="anim-pulse-cyan"/>
+            <text x="275" y="172" fill="#52d681" font-size="16" font-weight="700">P(2;2) ✓</text>
+          </svg>`;
+
+        case "Q_neg":
+          return `
+          <svg viewBox="0 0 600 340" class="w-full h-full max-h-[380px]">
+            <rect x="45" y="55" width="215" height="95" rx="16" fill="#1e293b" stroke="#58c4dd" stroke-width="2"/>
+            <text x="152" y="96" text-anchor="middle" fill="#58c4dd" font-size="30" font-weight="700">∀ x ∈ ℝ</text>
+            <text x="152" y="128" text-anchor="middle" fill="#9aa7bc" font-size="14">“Mọi số thực”</text>
+            <path d="M 270 102 L 330 102" stroke="#f4d03f" stroke-width="3.5" class="anim-draw"/>
+            <polygon points="330,102 318,95 318,109" fill="#f4d03f"/>
+            <rect x="340" y="55" width="215" height="95" rx="16" fill="#064e3b" stroke="#52d681" stroke-width="2" class="anim-pop"/>
+            <text x="447" y="96" text-anchor="middle" fill="#52d681" font-size="30" font-weight="700">∃ x ∈ ℝ</text>
+            <text x="447" y="128" text-anchor="middle" fill="#a7f3d0" font-size="14">“Có ít nhất một”</text>
+
+            <rect x="45" y="190" width="215" height="95" rx="16" fill="#1e293b" stroke="#58c4dd" stroke-width="2"/>
+            <text x="152" y="232" text-anchor="middle" fill="#58c4dd" font-size="30" font-weight="700">x² ≥ 0</text>
+            <text x="152" y="264" text-anchor="middle" fill="#9aa7bc" font-size="14">“không âm”</text>
+            <path d="M 270 237 L 330 237" stroke="#f4d03f" stroke-width="3.5" class="anim-draw"/>
+            <polygon points="330,237 318,230 318,244" fill="#f4d03f"/>
+            <rect x="340" y="190" width="215" height="95" rx="16" fill="#064e3b" stroke="#52d681" stroke-width="2" class="anim-pop"/>
+            <text x="447" y="232" text-anchor="middle" fill="#52d681" font-size="30" font-weight="700">x² &lt; 0</text>
+            <text x="447" y="264" text-anchor="middle" fill="#a7f3d0" font-size="14">“âm”</text>
+          </svg>`;
+
+        case "Q_cos120":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[420px]">
+            <path d="M 110 285 A 190 190 0 0 1 490 285" fill="none" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="70" y1="285" x2="530" y2="285" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="300" y1="55" x2="300" y2="315" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="300" y1="285" x2="395" y2="120" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+            <line x1="395" y1="120" x2="395" y2="285" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="395" y="310" text-anchor="middle" fill="#94a3b8" font-size="15">1/2</text>
+            <line x1="300" y1="285" x2="205" y2="120" stroke="#58c4dd" stroke-width="3.5" class="anim-draw anim-pulse-cyan"/>
+            <line x1="205" y1="120" x2="205" y2="285" stroke="#f4d03f" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="205" cy="120" r="7" fill="#58c4dd"/>
+            <circle cx="205" cy="285" r="8.5" fill="#f4d03f" class="anim-pulse-gold"/>
+            <text x="205" y="315" text-anchor="middle" fill="#f4d03f" font-size="18" font-weight="700">cos 120° = -1/2</text>
+            <text x="168" y="114" fill="#58c4dd" font-size="16" font-weight="700">120°</text>
+          </svg>`;
+
+        case "Q_bpt_sol":
+          return `
+          <svg viewBox="0 0 600 385" class="w-full h-full max-h-[420px]">
+            <polygon points="240,360 420,0 520,0 520,360" fill="#52d681" fill-opacity="0.16"/>
+            <line x1="240" y1="360" x2="420" y2="0" stroke="#f4d03f" stroke-width="3" stroke-dasharray="9 6" class="anim-draw"/>
+            <line x1="90" y1="210" x2="500" y2="210" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="280" y1="360" x2="280" y2="25" stroke="#94a3b8" stroke-width="2"/>
+            <text x="415" y="65" fill="#f4d03f" font-size="14" font-weight="700">2x - y = 1 (nét đứt)</text>
+            <circle cx="210" cy="210" r="7" fill="#ff6b6b"/><text x="148" y="196" fill="#ff6b6b" font-size="14">(-1;0) ✗</text>
+            <circle cx="280" cy="210" r="7" fill="#ff6b6b"/><text x="232" y="236" fill="#ff6b6b" font-size="14">(0;0) ✗</text>
+            <circle cx="350" cy="140" r="7" fill="#0f172a" stroke="#ff6b6b" stroke-width="2.5"/><text x="282" y="132" fill="#ff6b6b" font-size="14">(1;1) ✗</text>
+            <circle cx="350" cy="210" r="9.5" fill="#52d681" stroke="#eef2f7" stroke-width="2" class="anim-pulse-cyan"/><text x="366" y="234" fill="#52d681" font-size="16" font-weight="700">(1;0) ✓</text>
+          </svg>`;
+
+        case "Q_sq_vec":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[410px]">
+            <rect x="190" y="70" width="220" height="220" fill="rgba(88,196,221,0.06)" stroke="#64748b" stroke-width="2.5"/>
+            <rect x="190" y="270" width="20" height="20" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="190" y1="290" x2="410" y2="70" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <line x1="190" y1="70" x2="410" y2="290" stroke="#58c4dd" stroke-width="3.8" class="anim-draw anim-pulse-cyan"/>
+            <line x1="190" y1="290" x2="410" y2="290" stroke="#52d681" stroke-width="4.2" class="anim-draw"/>
+            <text x="166" y="65" fill="#eef2f7" font-size="20" font-weight="700">A</text>
+            <text x="166" y="305" fill="#eef2f7" font-size="20" font-weight="700">B</text>
+            <text x="422" y="305" fill="#eef2f7" font-size="20" font-weight="700">C</text>
+            <text x="422" y="65" fill="#eef2f7" font-size="20" font-weight="700">D</text>
+            ${svgVec(300, 326, "BC", "#52d681", 15)}
+            ${svgVec(318, 166, "AC", "#58c4dd", 15)}
+            <text x="348" y="274" fill="#f4d03f" font-size="15" font-weight="700">45°</text>
+          </svg>`;
+
+        case "Q_3pt":
+          return `
+          <svg viewBox="0 0 600 350" class="w-full h-full max-h-[400px]">
+            <defs>
+              <marker id="mC" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#58c4dd"/></marker>
+              <marker id="mG" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f4d03f"/></marker>
+              <marker id="mE" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52d681"/></marker>
+            </defs>
+            <line x1="120" y1="260" x2="308" y2="90" stroke="#58c4dd" stroke-width="4" marker-end="url(#mC)" class="anim-draw"/>
+            <line x1="315" y1="90" x2="480" y2="260" stroke="#f4d03f" stroke-width="4" marker-end="url(#mG)" class="anim-draw"/>
+            <line x1="120" y1="263" x2="475" y2="263" stroke="#52d681" stroke-width="4.5" marker-end="url(#mE)" class="anim-draw"/>
+            <circle cx="313" cy="90" r="8" fill="#f4d03f" class="anim-pulse-gold"/>
+            <text x="95" y="280" fill="#eef2f7" font-size="22" font-weight="700">A</text>
+            <text x="305" y="70" fill="#f4d03f" font-size="22" font-weight="700">B</text>
+            <text x="498" y="280" fill="#eef2f7" font-size="22" font-weight="700">C</text>
+            ${svgVec(182, 168, "AB", "#58c4dd", 16)}
+            ${svgVec(422, 168, "BC", "#f4d03f", 16)}
+            ${svgVec(300, 306, "AC", "#52d681", 17)}
+          </svg>`;
+
+        case "Q_vec_coord":
+          return `
+          <svg viewBox="0 0 600 390" class="w-full h-full max-h-[430px]">
+            <defs>
+              <marker id="vC" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#58c4dd"/></marker>
+              <marker id="vG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f4d03f"/></marker>
+              <marker id="vE" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#52d681"/></marker>
+            </defs>
+            <line x1="60" y1="115" x2="500" y2="115" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="140" y1="365" x2="140" y2="30" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="140" y1="115" x2="308" y2="199" stroke="#58c4dd" stroke-width="3.5" marker-end="url(#vC)" class="anim-draw"/>
+            ${svgVec(228, 142, "2a", "#58c4dd", 15)}
+            <text x="245" y="142" fill="#58c4dd" font-size="14" font-weight="700">= (4;-2)</text>
+            <line x1="308" y1="199" x2="350" y2="325" stroke="#f4d03f" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#vG)" class="anim-draw"/>
+            ${svgVec(358, 258, "-b", "#f4d03f", 15)}
+            <text x="374" y="258" fill="#f4d03f" font-size="14" font-weight="700">= (1;-3)</text>
+            <line x1="140" y1="115" x2="350" y2="325" stroke="#52d681" stroke-width="4" marker-end="url(#vE)" class="anim-draw anim-pulse-cyan"/>
+            <circle cx="350" cy="325" r="7" fill="#52d681"/>
+            ${svgVec(382, 332, "u", "#52d681", 16)}
+            <text x="396" y="332" fill="#52d681" font-size="16" font-weight="700">= (5;-5)</text>
+          </svg>`;
+
+        case "Q_set_int":
+          return `
+          <svg viewBox="0 0 600 310" class="w-full h-full max-h-[350px]">
+            <line x1="60" y1="215" x2="540" y2="215" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="130" y1="95" x2="370" y2="95" stroke="#58c4dd" stroke-width="6" class="anim-draw"/>
+            <circle cx="130" cy="95" r="8" fill="#58c4dd"/>
+            <circle cx="370" cy="95" r="8" fill="#090d16" stroke="#58c4dd" stroke-width="3"/>
+            <text x="90" y="100" fill="#58c4dd" font-size="16" font-weight="700">A</text>
+            <line x1="274" y1="145" x2="466" y2="145" stroke="#f4d03f" stroke-width="6" class="anim-draw"/>
+            <circle cx="274" cy="145" r="8" fill="#090d16" stroke="#f4d03f" stroke-width="3"/>
+            <circle cx="466" cy="145" r="8" fill="#f4d03f"/>
+            <text x="502" y="150" fill="#f4d03f" font-size="16" font-weight="700">B</text>
+            <line x1="274" y1="215" x2="370" y2="215" stroke="#52d681" stroke-width="9" class="anim-pulse-cyan"/>
+            <circle cx="274" cy="215" r="8" fill="#090d16" stroke="#52d681" stroke-width="3"/>
+            <circle cx="370" cy="215" r="8" fill="#090d16" stroke="#52d681" stroke-width="3"/>
+            <text x="130" y="245" text-anchor="middle" fill="#cbd5e1" font-size="16">-2</text>
+            <text x="274" y="245" text-anchor="middle" fill="#52d681" font-size="17" font-weight="700">1</text>
+            <text x="370" y="245" text-anchor="middle" fill="#52d681" font-size="17" font-weight="700">3</text>
+            <text x="466" y="245" text-anchor="middle" fill="#cbd5e1" font-size="16">5</text>
+            <text x="322" y="280" text-anchor="middle" fill="#52d681" font-size="18" font-weight="700">A ∩ B = (1;3)</text>
+          </svg>`;
+
+        case "Q_iqr":
+          return `
+          <svg viewBox="0 0 600 310" class="w-full h-full max-h-[350px]">
+            <g font-family="Barlow Condensed" font-size="22" font-weight="700" text-anchor="middle">
+              ${[2,3,5,7,8,10,12,13].map((v,i)=>{
+                const x = 65 + i*62;
+                const hi = (i===1||i===2) ? "#58c4dd" : (i===5||i===6) ? "#f4d03f" : "#334155";
+                return `<rect x="${x}" y="135" width="50" height="56" rx="10" fill="#1e293b" stroke="${hi}" stroke-width="2.5"/>
+                        <text x="${x+25}" y="171" fill="#eef2f7">${v}</text>`;
+              }).join('')}
+            </g>
+            <line x1="307" y1="110" x2="307" y2="220" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="183" y="225" text-anchor="middle" fill="#58c4dd" font-size="18" font-weight="700">Q₁ = (3+5)/2 = 4</text>
+            <text x="431" y="225" text-anchor="middle" fill="#f4d03f" font-size="18" font-weight="700">Q₃ = (10+12)/2 = 11</text>
+            <path d="M 183 120 L 183 88 L 431 88 L 431 120" fill="none" stroke="#52d681" stroke-width="3" class="anim-draw"/>
+            <rect x="235" y="64" width="144" height="32" rx="8" fill="#064e3b" stroke="#52d681"/>
+            <text x="307" y="86" text-anchor="middle" fill="#52d681" font-size="16" font-weight="700">ΔQ = 11 - 4 = 7</text>
+          </svg>`;
+
+        case "II_trig":
+          return `
+          <svg viewBox="0 0 600 350" class="w-full h-full max-h-[400px]">
+            <polygon points="140,275 460,275 270,80" fill="rgba(88,196,221,0.12)" stroke="#58c4dd" stroke-width="3" class="anim-draw"/>
+            <line x1="270" y1="80" x2="270" y2="275" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <text x="270" y="63" text-anchor="middle" fill="#eef2f7" font-size="22" font-weight="700">A</text>
+            <text x="115" y="286" fill="#eef2f7" font-size="22" font-weight="700">B</text>
+            <text x="478" y="286" fill="#eef2f7" font-size="22" font-weight="700">C</text>
+            <text x="300" y="305" text-anchor="middle" fill="#f4d03f" font-size="18" font-weight="700">a</text>
+            <text x="382" y="170" fill="#f4d03f" font-size="18" font-weight="700">b</text>
+            <text x="180" y="170" fill="#f4d03f" font-size="18" font-weight="700">c</text>
+            <text x="280" y="210" fill="#52d681" font-size="19" font-weight="700">S = ½bc·sin A</text>
+          </svg>`;
+
+        case "II_para":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[410px]">
+            <polygon points="165,235 390,235 465,85 240,85" fill="rgba(82,214,129,0.09)" stroke="#64748b" stroke-width="2"/>
+            <line x1="165" y1="235" x2="390" y2="235" stroke="#ff6b6b" stroke-width="3.5"/>
+            <line x1="465" y1="85" x2="240" y2="85" stroke="#ff6b6b" stroke-width="3.5" stroke-dasharray="7 4"/>
+            <line x1="165" y1="235" x2="240" y2="85" stroke="#52d681" stroke-width="4"/>
+            <line x1="390" y1="235" x2="465" y2="85" stroke="#52d681" stroke-width="4"/>
+            <line x1="165" y1="235" x2="465" y2="85" stroke="#58c4dd" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="132" y="258" fill="#eef2f7" font-size="16" font-weight="700">A(1;1)</text>
+            <text x="385" y="258" fill="#eef2f7" font-size="16" font-weight="700">B(4;1)</text>
+            <text x="476" y="88" fill="#eef2f7" font-size="16" font-weight="700">C(5;3)</text>
+            <text x="200" y="72" fill="#eef2f7" font-size="16" font-weight="700">D(2;3)</text>
+            ${svgVec(275, 220, "AB", "#ff6b6b", 14)}
+            ${svgVec(148, 162, "AD", "#52d681", 14)}
+          </svg>`;
+
+        case "II_stats":
+          return `
+          <svg viewBox="0 0 600 320" class="w-full h-full max-h-[360px]">
+            <line x1="80" y1="195" x2="520" y2="195" stroke="#64748b" stroke-width="2"/>
+            <line x1="100" y1="130" x2="200" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="400" y1="130" x2="500" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+            <rect x="200" y="90" width="200" height="80" rx="10" fill="rgba(88,196,221,0.18)" stroke="#58c4dd" stroke-width="3"/>
+            <line x1="300" y1="90" x2="300" y2="170" stroke="#f4d03f" stroke-width="4"/>
+            <text x="100" y="224" text-anchor="middle" fill="#cbd5e1" font-size="16">4</text>
+            <text x="200" y="224" text-anchor="middle" fill="#58c4dd" font-size="16" font-weight="700">5 (Q₁)</text>
+            <text x="300" y="224" text-anchor="middle" fill="#f4d03f" font-size="16" font-weight="700">6 (x̄, Q₂)</text>
+            <text x="400" y="224" text-anchor="middle" fill="#58c4dd" font-size="16" font-weight="700">7 (Q₃)</text>
+            <text x="500" y="224" text-anchor="middle" fill="#cbd5e1" font-size="16">8</text>
+            <text x="300" y="270" text-anchor="middle" fill="#52d681" font-size="16" font-weight="700">R = 4  •  ΔQ = 2  •  s² = 12/8 = 1,5</text>
+          </svg>`;
+
+        case "II_lp": {
+          const k = interactiveValue; // 0..8
+          const yMax = 4.5; // py = 310 - 4.5*60 = 40
+          const xTop = k > yMax ? (k - yMax) / 2 : 0;
+          const yTop = k > yMax ? yMax : k;
+          const x1 = 120 + xTop * 60;
+          const y1 = 310 - yTop * 60;
+          const x2 = 120 + (k / 2) * 60;
+          const y2 = 310;
+          return `
+          <svg viewBox="0 0 600 385" class="w-full h-full max-h-[400px]">
+            <polygon points="120,310 360,310 120,70" fill="#52d681" fill-opacity="0.22" stroke="#52d681" stroke-width="2.5"/>
+            <line x1="80" y1="310" x2="480" y2="310" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="120" y1="340" x2="120" y2="35" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f4d03f" stroke-width="3.5" stroke-dasharray="8 5"/>
+            <text x="355" y="335" text-anchor="middle" fill="#f4d03f" font-size="14" font-weight="700">A(4;0): F=8</text>
+            <text x="42" y="75" fill="#cbd5e1" font-size="14">B(0;4): F=4</text>
+            <text x="42" y="332" fill="#cbd5e1" font-size="14">O(0;0): F=0</text>
+            <circle cx="300" cy="190" r="7" fill="#ff6b6b"/><text x="315" y="195" fill="#ff6b6b" font-size="14" font-weight="700">(3;2) ✗</text>
+            <circle cx="360" cy="310" r="8" fill="#f4d03f"/>
+            <text x="405" y="90" fill="#f4d03f" font-size="17" font-weight="700">2x + y = ${k.toFixed(1).replace('.', ',')}</text>
+          </svg>`;
+        }
+
+        case "III_vecM":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[410px]">
+            <line x1="60" y1="185" x2="540" y2="185" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="210" y1="35" x2="210" y2="335" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="441" y1="248" x2="252" y2="269" stroke="#58c4dd" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <line x1="441" y1="248" x2="378" y2="143" stroke="#f4d03f" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <line x1="441" y1="248" x2="126" y2="59" stroke="#52d681" stroke-width="3"/>
+            <circle cx="252" cy="269" r="6" fill="#58c4dd"/><text x="235" y="298" fill="#58c4dd" font-size="14">A(1;-2)</text>
+            <circle cx="378" cy="143" r="6" fill="#f4d03f"/><text x="392" y="143" fill="#f4d03f" font-size="14">B(4;1)</text>
+            <circle cx="126" cy="59" r="6" fill="#eef2f7"/><text x="84" y="50" fill="#eef2f7" font-size="14">C(-2;3)</text>
+            <circle cx="441" cy="248" r="9.5" fill="#52d681" class="anim-pulse-cyan"/><text x="415" y="280" fill="#52d681" font-size="16" font-weight="700">M(5,5; -1,5)</text>
+          </svg>`;
+
+        case "III_quartile":
+          return `
+          <svg viewBox="0 0 600 310" class="w-full h-full max-h-[350px]">
+            <g font-family="Barlow Condensed" font-size="20" font-weight="700" text-anchor="middle">
+              ${[20,25,30,30,35,40,45,50,60].map((v,i)=>{
+                const x = 42 + i*58;
+                const col = i===4 ? "#f4d03f" : i<4 ? "#58c4dd" : "#52d681";
+                return `<rect x="${x}" y="125" width="48" height="54" rx="9" fill="#1e293b" stroke="${col}" stroke-width="${i===4?3.5:2}"/>
+                        <text x="${x+24}" y="159" fill="#eef2f7">${v}</text>`;
+              }).join('')}
+            </g>
+            <text x="155" y="212" text-anchor="middle" fill="#58c4dd" font-size="16" font-weight="700">Q₁ = 27,5</text>
+            <text x="303" y="102" text-anchor="middle" fill="#f4d03f" font-size="18" font-weight="700">Q₂ = 35</text>
+            <text x="451" y="212" text-anchor="middle" fill="#52d681" font-size="16" font-weight="700">Q₃ = 47,5</text>
+            <rect x="150" y="245" width="300" height="36" rx="10" fill="#064e3b" stroke="#52d681"/>
+            <text x="300" y="269" text-anchor="middle" fill="#52d681" font-size="17" font-weight="700">27,5 + 47,5 - 35 = 40</text>
+          </svg>`;
+
+        case "III_equi":
+          return `
+          <svg viewBox="0 0 600 370" class="w-full h-full max-h-[410px]">
+            <polygon points="300,50 180,205 300,360 420,205" fill="rgba(82,214,129,0.08)" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="300" y1="50" x2="180" y2="205" stroke="#58c4dd" stroke-width="3.5"/>
+            <line x1="300" y1="50" x2="420" y2="205" stroke="#f4d03f" stroke-width="3.5"/>
+            <line x1="180" y1="205" x2="420" y2="205" stroke="#64748b" stroke-width="2"/>
+            <line x1="300" y1="50" x2="300" y2="355" stroke="#52d681" stroke-width="4.5" class="anim-draw anim-pulse-cyan"/>
+            <text x="300" y="38" text-anchor="middle" fill="#eef2f7" font-size="20" font-weight="700">A</text>
+            <text x="155" y="210" fill="#eef2f7" font-size="20" font-weight="700">B</text>
+            <text x="434" y="210" fill="#eef2f7" font-size="20" font-weight="700">C</text>
+            <text x="315" y="198" fill="#cbd5e1" font-size="16">M</text>
+            <text x="316" y="356" fill="#52d681" font-size="18" font-weight="700">D (|AD| = 6√3 ≈ 10,4)</text>
+          </svg>`;
+
+        case "III_river":
+          return `
+          <svg viewBox="0 0 600 360" class="w-full h-full max-h-[400px]">
+            <rect x="40" y="130" width="520" height="100" fill="#0ea5e9" fill-opacity="0.22"/>
+            <text x="470" y="185" fill="#bae6fd" font-size="15" font-style="italic">Dòng sông</text>
+            <line x1="120" y1="270" x2="420" y2="270" stroke="#f4d03f" stroke-width="3.5"/>
+            <line x1="120" y1="270" x2="270" y2="75" stroke="#52d681" stroke-width="4" class="anim-draw anim-pulse-cyan"/>
+            <line x1="420" y1="270" x2="270" y2="75" stroke="#58c4dd" stroke-width="3"/>
+            <text x="98" y="285" fill="#eef2f7" font-size="20" font-weight="700">A</text>
+            <text x="435" y="285" fill="#eef2f7" font-size="20" font-weight="700">B</text>
+            <text x="270" y="60" text-anchor="middle" fill="#eef2f7" font-size="20" font-weight="700">C (75°)</text>
+            <text x="270" y="300" text-anchor="middle" fill="#f4d03f" font-size="17" font-weight="700">AB = 80 m</text>
+            <text x="122" y="160" fill="#52d681" font-size="17" font-weight="700">AC ≈ 58,6 m</text>
+          </svg>`;
+
+        case "III_std":
+          return `
+          <svg viewBox="0 0 600 310" class="w-full h-full max-h-[350px]">
+            <line x1="60" y1="210" x2="540" y2="210" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="270" y1="65" x2="270" y2="240" stroke="#f4d03f" stroke-width="3" stroke-dasharray="6 4"/>
+            <text x="270" y="50" text-anchor="middle" fill="#f4d03f" font-size="17" font-weight="700">x̄ = 5</text>
+            <rect x="98" y="160" width="44" height="44" fill="#ff6b6b" fill-opacity="0.35" stroke="#ff6b6b" stroke-width="2"/>
+            <text x="120" y="187" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="700">9</text>
+            <text x="120" y="236" text-anchor="middle" fill="#cbd5e1" font-size="16">2</text>
+            <rect x="200" y="180" width="40" height="24" fill="#58c4dd" fill-opacity="0.35" stroke="#58c4dd" stroke-width="2"/>
+            <text x="220" y="197" text-anchor="middle" fill="#a5f3fc" font-size="13">1+1</text>
+            <text x="220" y="236" text-anchor="middle" fill="#cbd5e1" font-size="16">4; 4</text>
+            <rect x="305" y="180" width="32" height="24" fill="#58c4dd" fill-opacity="0.35" stroke="#58c4dd" stroke-width="2"/>
+            <text x="321" y="197" text-anchor="middle" fill="#a5f3fc" font-size="13">1</text>
+            <text x="321" y="236" text-anchor="middle" fill="#cbd5e1" font-size="16">6</text>
+            <rect x="435" y="130" width="60" height="74" fill="#ff6b6b" fill-opacity="0.35" stroke="#ff6b6b" stroke-width="2"/>
+            <text x="465" y="172" text-anchor="middle" fill="#fecaca" font-size="15" font-weight="700">16</text>
+            <text x="465" y="236" text-anchor="middle" fill="#cbd5e1" font-size="16">9</text>
+            <text x="300" y="280" text-anchor="middle" fill="#52d681" font-size="17" font-weight="700">s² = 28 / 5 = 5,6  →  s ≈ 2,37</text>
+          </svg>`;
+
+        case "III_lp": {
+          const F = interactiveValue; // 7..20
+          // line 0.3x + 0.4y = F clipped to x in [0, 57.5] and y <= 46
+          const xMax = 57.5; // px = 540
+          const yMax = 46;   // py = 41
+          const yRaw0 = F / 0.4;
+          const xStart = yRaw0 > yMax ? (F - 0.4 * yMax) / 0.3 : 0;
+          const yStart = yRaw0 > yMax ? yMax : yRaw0;
+          const xRaw0 = F / 0.3;
+          const xEnd = xRaw0 > xMax ? xMax : xRaw0;
+          const yEnd = xRaw0 > xMax ? (F - 0.3 * xMax) / 0.4 : 0;
+          const xAt0 = 80 + xStart * 8, yAt0 = 340 - yStart * 6.5;
+          const xAtY0 = 80 + xEnd * 8, yAtY0 = 340 - yEnd * 6.5;
+          return `
+          <svg viewBox="0 0 600 390" class="w-full h-full max-h-[400px]">
+            <polygon points="160,275 440,275 400,210 160,112.5" fill="#52d681" fill-opacity="0.22" stroke="#52d681" stroke-width="2.5"/>
+            <line x1="60" y1="340" x2="540" y2="340" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="80" y1="360" x2="80" y2="30" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="${xAt0}" y1="${yAt0}" x2="${xAtY0}" y2="${yAtY0}" stroke="#f4d03f" stroke-width="3.2" stroke-dasharray="8 5"/>
+            <circle cx="160" cy="275" r="6" fill="#cbd5e1"/><text x="98" y="298" fill="#cbd5e1" font-size="13">A(10;10)</text>
+            <circle cx="440" cy="275" r="6" fill="#cbd5e1"/><text x="448" y="295" fill="#cbd5e1" font-size="13">B(45;10)</text>
+            <circle cx="160" cy="112.5" r="6" fill="#cbd5e1"/><text x="86" y="106" fill="#cbd5e1" font-size="13">D(10;35)</text>
+            <circle cx="400" cy="210" r="10" fill="${F>=19.8 ? "#f4d03f" : "#52d681"}" stroke="#eef2f7" stroke-width="2"/>
+            <rect x="330" y="145" width="160" height="34" rx="8" fill="#064e3b" stroke="#52d681"/>
+            <text x="410" y="167" text-anchor="middle" fill="#52d681" font-size="14" font-weight="700">C(40;20): Fmax = 20</text>
+            <text x="450" y="65" fill="#f4d03f" font-size="16" font-weight="700">F = ${F.toFixed(1).replace('.', ',')} tr</text>
+          </svg>`;
+        }
+        default:
+          return "";
+      }
+    }
+
+    /* =====================================================================
+       5. STATE & PLAYER CONTROLLER
+       ===================================================================== */
+    let currentCode = "0106";
+    let scenes = buildScenesForCode(currentCode);
+    let currentIdx = 0;
+    let currentStep = -1;
+    let isPlaying = false;
+    let voiceOn = false;
+    let subOn = true;
+    let timer = null;
+    let currentAudio = null;
+    let drawerFilter = "all";
+    let ansTab = "current";
+    let scrTab = "current";
+    let interactiveValue = 20;
+
+    const el = (id) => document.getElementById(id);
+
+    let toastTimer = null;
+    function toast(msg, duration = 2600) {
+      const t = el("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "pointer-events-none");
+      t.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove("opacity-100");
+        t.classList.add("opacity-0", "pointer-events-none");
+      }, duration);
+    }
+
+    function normalizeMath(str) {
+      if (!str) return "";
+      return str
+        .replace(/\\vec\{([^{}]+)\}/g, "\\overrightarrow{$1}")
+        .replace(/\\hat\{([A-Za-z]{2,})\}/g, "\\widehat{$1}");
+    }
+
+    function renderMath(node) {
+      if (window.renderMathInElement) {
+        try {
+          window.renderMathInElement(node, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function stopMedia() {
+      clearTimeout(timer);
+      timer = null;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+    }
+
+    function speakSceneVoice(text, onDone) {
+      const speed = parseFloat(el("speedSelect").value) || 1;
+      if (!voiceOn) {
+        timer = setTimeout(onDone, Math.max(2500, Math.min(5800, text.length * 40)) / speed);
+        return;
+      }
+      const mode = el("audioSource").value;
+      if (mode === "mp3") {
+        const path = `audio/${currentCode}/canh_${String(currentIdx + 1).padStart(2, "0")}.mp3`;
+        currentAudio = new Audio(path);
+        currentAudio.playbackRate = speed;
+        currentAudio.onended = () => { timer = setTimeout(onDone, 500); };
+        currentAudio.onerror = () => {
+          toast(`Chưa tìm thấy ${path}. Hãy tạo bằng tao_audio.py hoặc đổi sang Giọng AI trình duyệt.`);
+          timer = setTimeout(onDone, 2800);
+        };
+        currentAudio.play().catch(() => {
+          toast(`Không phát được ${path}. Kiểm tra tệp cục bộ hoặc đổi sang Giọng AI.`);
+          timer = setTimeout(onDone, 2800);
+        });
+        return;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "vi-VN";
+        u.rate = speed;
+        const vs = window.speechSynthesis.getVoices();
+        const vi = vs.find(v => v.lang && v.lang.toLowerCase().includes("vi"));
+        if (vi) u.voice = vi;
+        u.onend = () => { timer = setTimeout(onDone, 550); };
+        u.onerror = () => { timer = setTimeout(onDone, 2500); };
+        window.speechSynthesis.speak(u);
+      } else {
+        timer = setTimeout(onDone, 3000);
+      }
+    }
+
+    function updateCodeButtons() {
+      document.querySelectorAll(".code-btn").forEach(b => {
+        const active = b.dataset.code === currentCode;
+        b.className = "code-btn font-badge font-bold tracking-widest text-sm px-2.5 py-0.5 rounded-lg transition " +
+          (active ? "bg-[#f4d03f] text-slate-950 shadow" : "text-slate-300 hover:bg-slate-800");
+      });
+    }
+
+    function switchCode(code) {
+      if (!EXAM_CODES[code]) return;
+      stopMedia();
+      currentCode = code;
+      scenes = buildScenesForCode(code);
+      updateCodeButtons();
+      el("drawerSub").textContent = `Mã đề ${code} • THPT Marie Curie`;
+      goToScene(currentIdx, true);
+      toast(`Đã chuyển sang Mã đề ${code}`);
+    }
+
+    function buildTimeline() {
+      const bar = el("timelineBar");
+      bar.innerHTML = "";
+      scenes.forEach((sc, i) => {
+        const seg = document.createElement("div");
+        seg.className = "flex-1 h-full rounded-sm transition " +
+          (i === currentIdx ? "bg-[#58c4dd]" : i < currentIdx ? "bg-emerald-500/60" : "bg-slate-700/80 hover:bg-slate-500");
+        seg.title = `Cảnh ${i + 1}: ${sc.title}`;
+        seg.onclick = () => goToScene(i, true);
+        bar.appendChild(seg);
+      });
+    }
+
+    function buildDrawer() {
+      const list = el("drawerList");
+      list.innerHTML = "";
+      scenes.forEach((sc, i) => {
+        if (drawerFilter !== "all" && sc.part !== drawerFilter) return;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-center justify-between gap-2 ${
+          i === currentIdx
+            ? "bg-cyan-500/20 text-[#58c4dd] border border-cyan-400/40 font-semibold"
+            : "bg-slate-900/75 hover:bg-slate-800 text-slate-300 border border-transparent"
+        }`;
+        btn.innerHTML = `<span class="truncate">${i + 1}. ${sc.title}</span><span class="font-badge text-[11px] text-[#f4d03f] shrink-0">${sc.ansShort || sc.part}</span>`;
+        btn.onclick = () => {
+          closeDrawer();
+          goToScene(i, true);
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function setupInteractiveBar(sc) {
+      const bar = el("interactiveBar");
+      const rng = el("interactiveRange");
+      if (sc.qId === "II_lp") {
+        interactiveValue = 8;
+        bar.classList.remove("hidden");
+        el("interactiveLabel").textContent = "Đường mức 2x + y = k:";
+        rng.min = 0; rng.max = 8; rng.step = 0.5; rng.value = 8;
+        el("interactiveVal").textContent = "k = 8,0";
+        rng.oninput = () => {
+          interactiveValue = parseFloat(rng.value);
+          el("interactiveVal").textContent = `k = ${interactiveValue.toFixed(1).replace('.', ',')}`;
+          el("svgStage").innerHTML = renderVisualSVG(sc);
+        };
+      } else if (sc.qId === "III_lp") {
+        interactiveValue = 20;
+        bar.classList.remove("hidden");
+        el("interactiveLabel").textContent = "Đường đẳng lợi F = 0,3x + 0,4y:";
+        rng.min = 7; rng.max = 20; rng.step = 0.5; rng.value = 20;
+        el("interactiveVal").textContent = "F = 20,0 tr";
+        rng.oninput = () => {
+          interactiveValue = parseFloat(rng.value);
+          el("interactiveVal").textContent = `F = ${interactiveValue.toFixed(1).replace('.', ',')} tr`;
+          el("svgStage").innerHTML = renderVisualSVG(sc);
+        };
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function goToScene(idx, autoRevealFirst = false) {
+      stopMedia();
+      currentIdx = Math.max(0, Math.min(scenes.length - 1, idx));
+      const sc = scenes[currentIdx];
+
+      el("sceneCounter").textContent = `Cảnh ${currentIdx + 1} / ${scenes.length}`;
+      el("sceneBadge").textContent = sc.badge;
+      el("sceneGroupTag").textContent = sc.group;
+      el("sceneTitle").innerHTML = normalizeMath(sc.title);
+      el("scenePrompt").innerHTML = normalizeMath(sc.prompt);
+      el("sceneOptions").innerHTML = normalizeMath(sc.options || "");
+      el("visualCaption").textContent = sc.caption || "";
+
+      const noteEl = el("sceneNote");
+      if (sc.note) {
+        noteEl.textContent = sc.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      setupInteractiveBar(sc);
+      el("svgStage").innerHTML = renderVisualSVG(sc);
+
+      const cont = el("stepsContainer");
+      cont.innerHTML = "";
+      sc.steps.forEach(st => {
+        const div = document.createElement("div");
+        div.className = "step-card rounded-xl px-3 bg-slate-900/75 border border-slate-700/60 text-xs sm:text-sm leading-relaxed";
+        div.innerHTML = `<span class="font-badge font-bold uppercase tracking-wider text-[#f4d03f] mr-2">${st.label}:</span><span>${normalizeMath(st.html)}</span>`;
+        cont.appendChild(div);
+      });
+
+      el("answerBadge").textContent = sc.answerBadge;
+      el("answerBadgeWrap").classList.add("hidden");
+      el("subtitleText").textContent = sc.voice;
+      currentStep = -1;
+
+      renderMath(document.body);
+      buildTimeline();
+      buildDrawer();
+
+      if (autoRevealFirst) revealNextStep();
+      if (isPlaying) {
+        revealAllSteps();
+        speakSceneVoice(sc.voice, () => {
+          if (isPlaying && currentIdx < scenes.length - 1) goToScene(currentIdx + 1, false);
+          else if (isPlaying) togglePlay(false);
+        });
+      }
+    }
+
+    function revealNextStep() {
+      const cards = el("stepsContainer").querySelectorAll(".step-card");
+      if (currentStep + 1 < cards.length) {
+        currentStep++;
+        cards[currentStep].classList.add("visible");
+        renderMath(cards[currentStep]);
+        if (currentStep === cards.length - 1) {
+          el("answerBadgeWrap").classList.remove("hidden");
+        }
+      } else {
+        el("answerBadgeWrap").classList.remove("hidden");
+      }
+    }
+
+    function revealAllSteps() {
+      el("stepsContainer").querySelectorAll(".step-card").forEach(c => c.classList.add("visible"));
+      currentStep = scenes[currentIdx].steps.length - 1;
+      el("answerBadgeWrap").classList.remove("hidden");
+      renderMath(el("stepsContainer"));
+    }
+
+    function togglePlay(force) {
+      isPlaying = typeof force === "boolean" ? force : !isPlaying;
+      if (isPlaying) {
+        el("playIcon").textContent = "⏸";
+        el("playLabel").textContent = "Tạm dừng";
+        revealAllSteps();
+        speakSceneVoice(scenes[currentIdx].voice, () => {
+          if (isPlaying && currentIdx < scenes.length - 1) goToScene(currentIdx + 1, false);
+          else if (isPlaying) togglePlay(false);
+        });
+      } else {
+        el("playIcon").textContent = "▶";
+        el("playLabel").textContent = "Phát tự động";
+        stopMedia();
+      }
+    }
+
+    function openDrawer() {
+      el("sceneDrawer").classList.remove("-translate-x-full");
+      el("drawerBackdrop").classList.remove("hidden");
+    }
+    function closeDrawer() {
+      el("sceneDrawer").classList.add("-translate-x-full");
+      el("drawerBackdrop").classList.add("hidden");
+    }
+
+    /* ---------- ANSWER MODAL ---------- */
+    function renderAnswerModalBody() {
+      const body = el("answerModalBody");
+      if (ansTab === "current") {
+        const cfg = EXAM_CODES[currentCode];
+        body.innerHTML = `
+          <h3 class="font-badge text-lg text-[#f4d03f] font-bold mb-2">MÃ ĐỀ ${currentCode} – PHẦN I (12 CÂU)</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-4">
+            ${cfg.P1.map((x, i) => `<div class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-center"><span class="text-slate-400">C${i+1}:</span> <strong class="text-[#52d681]">${x.ans}</strong></div>`).join("")}
+          </div>
+          <h3 class="font-badge text-lg text-[#f4d03f] font-bold mb-2">PHẦN II (ĐÚNG / SAI)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+            ${cfg.P2.map((id, i) => `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 flex justify-between"><span>Câu ${i+1} (${BANK[id].title})</span><strong class="text-[#52d681]">${BANK[id].shortAns}</strong></div>`).join("")}
+          </div>
+          <h3 class="font-badge text-lg text-[#f4d03f] font-bold mb-2">PHẦN III (TRẢ LỜI NGẮN)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${cfg.P3.map((id, i) => `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 flex justify-between"><span>Câu ${i+1}</span><strong class="text-[#f4d03f]">${BANK[id].shortAns}</strong></div>`).join("")}
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700 text-[#f4d03f] font-badge text-base">
+                  <th class="p-2">Phần / Câu</th>
+                  ${ALL_CODES.map(c => `<th class="p-2 text-center">Mã ${c}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                ${Array.from({length: 12}).map((_, i) => `
+                  <tr>
+                    <td class="p-1.5 text-slate-300">Phần I – Câu ${i+1}</td>
+                    ${ALL_CODES.map(c => `<td class="p-1.5 text-center font-bold text-[#52d681]">${EXAM_CODES[c].P1[i].ans}</td>`).join("")}
+                  </tr>
+                `).join("")}
+                ${Array.from({length: 4}).map((_, i) => `
+                  <tr class="bg-slate-900/40">
+                    <td class="p-1.5 text-slate-300">Phần II – Câu ${i+1}</td>
+                    ${ALL_CODES.map(c => `<td class="p-1.5 text-center text-[#58c4dd] font-semibold">${BANK[EXAM_CODES[c].P2[i]].shortAns}</td>`).join("")}
+                  </tr>
+                `).join("")}
+                ${Array.from({length: 6}).map((_, i) => `
+                  <tr>
+                    <td class="p-1.5 text-slate-300">Phần III – Câu ${i+1}</td>
+                    ${ALL_CODES.map(c => `<td class="p-1.5 text-center text-[#f4d03f] font-bold">${BANK[EXAM_CODES[c].P3[i]].shortAns}</td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function getPlainAnswerText() {
+      const codes = ansTab === "current" ? [currentCode] : ALL_CODES;
+      return codes.map(c => {
+        const cfg = EXAM_CODES[c];
+        return `=== MÃ ĐỀ ${c} ===\n` +
+          `Phần I: ${cfg.P1.map((x, i) => `${i+1}${x.ans}`).join(" | ")}\n` +
+          `Phần II: ${cfg.P2.map((id, i) => `C${i+1}: ${BANK[id].shortAns}`).join(" | ")}\n` +
+          `Phần III: ${cfg.P3.map((id, i) => `C${i+1}: ${BANK[id].shortAns}`).join(" | ")}\n`;
+      }).join("\n");
+    }
+
+    /* ---------- SCRIPT MODAL & EXPORT ---------- */
+    function buildScriptText(forAll = false) {
+      const codes = forAll ? ALL_CODES : [currentCode];
+      return codes.map(c => {
+        const scs = buildScenesForCode(c);
+        return `================ MÃ ĐỀ ${c} ================\n\n` +
+          scs.map((s, i) => `[Cảnh ${String(i+1).padStart(2, "0")}] ${s.badge} – ${s.title}\n${s.voice}\n`).join("\n");
+      }).join("\n\n");
+    }
+
+    function buildPythonEdgeTtsScript() {
+      const scs = buildScenesForCode(currentCode);
+      const entries = scs.map((s, i) => `    "canh_${String(i+1).padStart(2, "0")}": ${JSON.stringify(s.voice)},`).join("\n");
+      return `import os\nimport edge_tts\n\n# Mã đề ${currentCode} - Toán 10 THPT Marie Curie\nOUT_DIR = "audio/${currentCode}"\nos.makedirs(OUT_DIR, exist_ok=True)\n\nVOICE = "vi-VN-NamMinhNeural"  # Đổi thành "vi-VN-HoaiMyNeural" nếu muốn giọng nữ\nRATE = "-5%"\n\nKICH_BAN = {\n${entries}\n}\n\nfor ten_canh, noi_dung in KICH_BAN.items():\n    duong_dan = f"{OUT_DIR}/{ten_canh}.mp3"\n    edge_tts.Communicate(noi_dung, VOICE, rate=RATE).save_sync(duong_dan)\n    print(f"Đã tạo: {duong_dan}")\n`;
+    }
+
+    function copyText(txt, msg) {
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          toast(msg);
+        } catch (err) {
+          toast("Không sao chép tự động được, vui lòng chọn văn bản và nhấn Ctrl+C.");
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ---------- EVENT WIRING ---------- */
+    document.querySelectorAll(".code-btn").forEach(b => {
+      b.onclick = () => switchCode(b.dataset.code);
+    });
+    el("btnPrev").onclick = () => goToScene(currentIdx - 1, true);
+    el("btnNext").onclick = () => goToScene(currentIdx + 1, true);
+    el("btnPlay").onclick = () => togglePlay();
+    el("btnNextStepInline").onclick = () => revealNextStep();
+    el("btnRevealAll").onclick = () => revealAllSteps();
+    el("btnReplayAnim").onclick = () => {
+      el("svgStage").innerHTML = renderVisualSVG(scenes[currentIdx]);
+      toast("Đã phát lại hoạt ảnh cảnh hiện tại.");
+    };
+    el("btnDrawerOpen").onclick = openDrawer;
+    el("btnDrawerClose").onclick = closeDrawer;
+    el("drawerBackdrop").onclick = closeDrawer;
+
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.onclick = () => {
+        drawerFilter = b.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(x => {
+          x.className = "filter-btn flex-1 py-1 rounded-md " + (x === b ? "bg-cyan-500/20 text-[#58c4dd] font-semibold" : "bg-slate-800 text-slate-300");
+        });
+        buildDrawer();
+      };
+    });
+
+    el("btnToggleVoice").onclick = () => {
+      voiceOn = !voiceOn;
+      el("voiceDot").className = "w-2 h-2 rounded-full " + (voiceOn ? "bg-[#52d681]" : "bg-slate-500");
+      el("voiceLabel").textContent = voiceOn ? "Giọng đọc: BẬT" : "Giọng đọc: TẮT";
+      if (!voiceOn) stopMedia();
+      toast(voiceOn ? "Đã bật giọng đọc." : "Đã tắt giọng đọc.");
+    };
+
+    el("btnToggleSub").onclick = () => {
+      subOn = !subOn;
+      el("subtitleWrap").style.display = subOn ? "block" : "none";
+      el("btnToggleSub").textContent = subOn ? "Phụ đề: BẬT" : "Phụ đề: TẮT";
+    };
+
+    el("btnFullscreen").onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    /* Answer Modal */
+    el("btnAnswerModal").onclick = () => {
+      renderAnswerModalBody();
+      el("answerModal").classList.remove("hidden");
+      el("answerModal").classList.add("flex");
+    };
+    el("btnCloseAnswerModal").onclick = () => {
+      el("answerModal").classList.add("hidden");
+      el("answerModal").classList.remove("flex");
+    };
+    el("tabAnsCurrent").onclick = () => {
+      ansTab = "current";
+      el("tabAnsCurrent").className = "px-3 py-1 rounded-lg bg-emerald-500/20 text-[#52d681] border border-emerald-400/40 text-xs font-semibold";
+      el("tabAnsAll").className = "px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600/50 text-xs font-semibold";
+      renderAnswerModalBody();
+    };
+    el("tabAnsAll").onclick = () => {
+      ansTab = "all";
+      el("tabAnsAll").className = "px-3 py-1 rounded-lg bg-emerald-500/20 text-[#52d681] border border-emerald-400/40 text-xs font-semibold";
+      el("tabAnsCurrent").className = "px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600/50 text-xs font-semibold";
+      renderAnswerModalBody();
+    };
+    el("btnCopyAnswer").onclick = () => copyText(getPlainAnswerText(), "Đã sao chép bảng đáp án!");
+
+    /* Script Modal */
+    el("btnScriptModal").onclick = () => {
+      el("scriptPreview").textContent = buildScriptText(scrTab === "all");
+      el("scriptModal").classList.remove("hidden");
+      el("scriptModal").classList.add("flex");
+    };
+    el("btnCloseScriptModal").onclick = () => {
+      el("scriptModal").classList.add("hidden");
+      el("scriptModal").classList.remove("flex");
+    };
+    el("tabScrCurrent").onclick = () => {
+      scrTab = "current";
+      el("tabScrCurrent").className = "px-3 py-1 rounded-lg bg-amber-500/20 text-[#f4d03f] border border-amber-400/40 text-xs font-semibold";
+      el("tabScrAll").className = "px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600/50 text-xs font-semibold";
+      el("scriptPreview").textContent = buildScriptText(false);
+    };
+    el("tabScrAll").onclick = () => {
+      scrTab = "all";
+      el("tabScrAll").className = "px-3 py-1 rounded-lg bg-amber-500/20 text-[#f4d03f] border border-amber-400/40 text-xs font-semibold";
+      el("tabScrCurrent").className = "px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600/50 text-xs font-semibold";
+      el("scriptPreview").textContent = buildScriptText(true);
+    };
+    el("btnCopyScript").onclick = () => copyText(buildScriptText(scrTab === "all"), "Đã sao chép kịch bản lồng tiếng!");
+    el("btnDlTxt").onclick = () => {
+      downloadFile(scrTab === "all" ? "kich_ban_4_made.txt" : `kich_ban_made_${currentCode}.txt`, buildScriptText(scrTab === "all"));
+      toast("Đang tải tệp kịch bản .txt...");
+    };
+    el("btnDlPy").onclick = () => {
+      downloadFile(`tao_audio_${currentCode}.py`, buildPythonEdgeTtsScript());
+      toast(`Đã tải tao_audio_${currentCode}.py (dùng edge-tts)!`);
+    };
+
+    /* Keyboard Shortcuts */
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+      else if (e.key === "ArrowRight") goToScene(currentIdx + 1, true);
+      else if (e.key === "ArrowLeft") goToScene(currentIdx - 1, true);
+      else if (e.key.toLowerCase() === "r") {
+        el("svgStage").innerHTML = renderVisualSVG(scenes[currentIdx]);
+        toast("Đã phát lại hoạt ảnh cảnh hiện tại.");
+      }
+      else if (e.key.toLowerCase() === "f") el("btnFullscreen").click();
+      else if (e.key === "1") switchCode("0106");
+      else if (e.key === "2") switchCode("0107");
+      else if (e.key === "3") switchCode("0108");
+      else if (e.key === "4") switchCode("0109");
+    });
+
+    /* Initial Load */
+    window.addEventListener("load", () => {
+      updateCodeButtons();
+      goToScene(0, true);
+    });
+  </script>
+</body>
+</html>
